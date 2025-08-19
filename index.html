@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Personagem D&D 5e</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        .stat-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 0 auto 10px;
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .skill-item {
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+        
+        .proficiency-circle {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #6c757d;
+            border-radius: 50%;
+            margin-right: 10px;
+            cursor: pointer;
+            background-color: white;
+        }
+        
+        .proficiency-circle.active {
+            background-color: #198754;
+            border-color: #198754;
+        }
+        
+        .proficiency-circle.disabled {
+            background-color: #dee2e6;
+            border-color: #adb5bd;
+            cursor: not-allowed;
+        }
+        
+        .combat-stat {
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .form-control, .form-select {
+            background-color: #f8f9fa;
+            border-color: #6c757d;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background-color: white;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+        
+        .auto-filled {
+            background-color: #e7f3ff !important;
+            border-color: #0d6efd;
+        }
+        
+        .bonus-indicator {
+            font-size: 0.8em;
+            color: #198754;
+            margin-left: 5px;
+        }
+
+
+        /* Modo Escuro */
+        .dark-mode {
+            background-color: #1a1a1a !important;
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .card {
+            background-color: #2d2d2d !important;
+            border-color: #404040 !important;
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .card-header {
+            background-color: #333333 !important;
+            border-color: #404040 !important;
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .form-control, 
+        .dark-mode .form-select {
+            background-color: #333333 !important;
+            border-color: #555555 !important;
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .form-control:focus, 
+        .dark-mode .form-select:focus {
+            background-color: #404040 !important;
+            border-color: #0d6efd !important;
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .btn-outline-primary,
+        .dark-mode .btn-outline-info,
+        .dark-mode .btn-outline-secondary {
+            color: #e0e0e0 !important;
+            border-color: #555555 !important;
+        }
+        
+        .dark-mode .btn-outline-primary:hover,
+        .dark-mode .btn-outline-info:hover,
+        .dark-mode .btn-outline-secondary:hover {
+            background-color: #404040 !important;
+            color: #ffffff !important;
+        }
+        
+        .dark-mode .modal-content {
+            background-color: #2d2d2d !important;
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .modal-header {
+            border-color: #404040 !important;
+        }
+        
+        .dark-mode .skill-item {
+            border-color: #404040 !important;
+        }
+        
+        .dark-mode .combat-stat {
+            background-color: #333333 !important;
+            border-color: #555555 !important;
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .text-muted {
+            color: #b0b0b0 !important;
+        }
+        
+        .dark-mode .nav-tabs .nav-link {
+            color: #e0e0e0 !important;
+            background-color: #2d2d2d !important;
+            border-color: #404040 !important;
+        }
+        
+        .dark-mode .nav-tabs .nav-link.active {
+            background-color: #333333 !important;
+            border-color: #404040 !important;
+            color: #ffffff !important;
+        }
+        
+        .dark-mode .tab-content {
+            background-color: #333333 !important;
+        }
+        
+        /* Armas - CSS */
+        .weapon-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+        }
+        
+        .dark-mode .weapon-item {
+            background-color: #333333 !important;
+            border-color: #555555 !important;
+        }
+        
+        .weapon-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .weapon-controls input, .weapon-controls select {
+            width: auto;
+            min-width: 80px;
+        }
+        
+        .weapon-roll-btn {
+            white-space: nowrap;
+        }
+        
+        .equipped-indicator {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #6c757d;
+            border-radius: 3px;
+            margin-right: 10px;
+            cursor: pointer;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .equipped-indicator.equipped {
+            background-color: #198754;
+            border-color: #198754;
+            color: white;
+        }
+        
+        .equipped-indicator.equipped::after {
+            content: "✓";
+            font-weight: bold;
+        }
+        
+        .dark-mode .equipped-indicator {
+            background-color: #333333 !important;
+            border-color: #555555 !important;
+        }
+
+
+
+
+        /* Melhorias Responsivas */
+        @media (max-width: 768px) {
+            .weapon-controls {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .weapon-controls input,
+            .weapon-controls select {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .weapon-roll-btn {
+                width: 100%;
+            }
+            
+            .stat-circle {
+                width: 50px;
+                height: 50px;
+                font-size: 1em;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn-group .btn {
+                border-radius: 0.375rem !important;
+                margin-bottom: 5px;
+            }
+        }
+        
+        /* Hover effects */
+        .stat-circle:hover {
+            transform: scale(1.05);
+            transition: transform 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .weapon-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: box-shadow 0.2s ease;
+        }
+        
+        .dark-mode .weapon-item:hover {
+            box-shadow: 0 2px 8px rgba(255,255,255,0.1);
+        }
+
+
+
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h1><i class="bi bi-person-badge"></i> Ficha de Personagem D&D 5e</h1>
+                    <div>
+                        <button class="btn btn-secondary me-2" onclick="toggleDarkMode()" id="darkModeBtn" title="Alternar modo escuro">
+                            <i class="bi bi-moon-fill"></i>
+                        </button>
+                        <button class="btn btn-info me-2" onclick="rollStats()">
+                            <i class="bi bi-dice-6"></i> Rolar Atributos
+                        </button>
+                        <button class="btn btn-success me-2" onclick="saveCharacter()">
+                            <i class="bi bi-save"></i> Salvar
+                        </button>
+                        <button class="btn btn-primary me-2" onclick="loadCharacter()">
+                            <i class="bi bi-folder-open"></i> Carregar
+                        </button>
+                        <button class="btn btn-warning me-2" onclick="newCharacter()">
+                            <i class="bi bi-file-plus"></i> Novo
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteCharacter()">
+                            <i class="bi bi-trash"></i> Excluir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Basic Info -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <label class="form-label">Nome do Personagem</label>
+                <input type="text" class="form-control" id="characterName" placeholder="Digite o nome">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Classe</label>
+                <select class="form-select" id="characterClass" onchange="applyClassBonuses()">
+                    <option value="">Selecione a Classe</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Nível</label>
+                <input type="number" class="form-control" id="level" min="1" max="20" value="1" onchange="updateLevelBonuses()">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Raça</label>
+                <select class="form-select" id="race" onchange="applyRacialBonuses()">
+                    <option value="">Selecione a Raça</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Antecedente</label>
+                <select class="form-select" id="background" onchange="applyBackgroundBonuses()">
+                    <option value="">Selecione o Antecedente</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Attributes Section -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="bi bi-speedometer2"></i> Atributos</h5>
+                        <small class="text-muted">Total de Pontos: <span id="pointTotal">72</span></small>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                                                        <div class="col-6 mb-3">
+                                <div class="stat-circle" id="strCircle" onclick="rollAbilityCheck('strength')" style="cursor: pointer;" title="Clique para rolar teste de Força">10</div>
+                                <label class="form-label small">Força<span id="strBonus" class="bonus-indicator"></span></label>
+                                <input type="number" class="form-control form-control-sm" id="strength" min="8" max="15" value="10" onchange="updateModifier('strength')">
+                                <small class="text-muted">Mod: <span id="strMod">+0</span></small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="stat-circle" id="dexCircle" onclick="rollAbilityCheck('dexterity')" style="cursor: pointer;" title="Clique para rolar teste de Destreza">10</div>
+                                <label class="form-label small">Destreza<span id="dexBonus" class="bonus-indicator"></span></label>
+                                <input type="number" class="form-control form-control-sm" id="dexterity" min="8" max="15" value="10" onchange="updateModifier('dexterity')">
+                                <small class="text-muted">Mod: <span id="dexMod">+0</span></small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="stat-circle" id="conCircle" onclick="rollAbilityCheck('constitution')" style="cursor: pointer;" title="Clique para rolar teste de Constituição">10</div>
+                                <label class="form-label small">Constituição<span id="conBonus" class="bonus-indicator"></span></label>
+                                <input type="number" class="form-control form-control-sm" id="constitution" min="8" max="15" value="10" onchange="updateModifier('constitution')">
+                                <small class="text-muted">Mod: <span id="conMod">+0</span></small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="stat-circle" id="intCircle" onclick="rollAbilityCheck('intelligence')" style="cursor: pointer;" title="Clique para rolar teste de Inteligência">10</div>
+                                <label class="form-label small">Inteligência<span id="intBonus" class="bonus-indicator"></span></label>
+                                <input type="number" class="form-control form-control-sm" id="intelligence" min="8" max="15" value="10" onchange="updateModifier('intelligence')">
+                                <small class="text-muted">Mod: <span id="intMod">+0</span></small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="stat-circle" id="wisCircle" onclick="rollAbilityCheck('wisdom')" style="cursor: pointer;" title="Clique para rolar teste de Sabedoria">10</div>
+                                <label class="form-label small">Sabedoria<span id="wisBonus" class="bonus-indicator"></span></label>
+                                <input type="number" class="form-control form-control-sm" id="wisdom" min="8" max="15" value="10" onchange="updateModifier('wisdom')">
+                                <small class="text-muted">Mod: <span id="wisMod">+0</span></small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="stat-circle" id="chaCircle" onclick="rollAbilityCheck('charisma')" style="cursor: pointer;" title="Clique para rolar teste de Carisma">10</div>
+                                <label class="form-label small">Carisma<span id="chaBonus" class="bonus-indicator"></span></label>
+                                <input type="number" class="form-control form-control-sm" id="charisma" min="8" max="15" value="10" onchange="updateModifier('charisma')">
+                                <small class="text-muted">Mod: <span id="chaMod">+0</span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5><i class="bi bi-list-check"></i> Perícias</h5>
+                        <small class="text-muted">Perícias selecionadas: <span id="selectedSkills">0</span></small>
+                    </div>
+                    <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                        <div id="skillsList">
+                            <!-- Skills will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combat Stats -->
+            <div class="col-md-5">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5><i class="bi bi-shield"></i> Combate</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="combat-stat">
+                                    <div class="h4" id="armorClass">10</div>
+                                    <small>Classe de Armadura</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="combat-stat">
+                                    <div class="h4" id="initiative">+0</div>
+                                    <small>Iniciativa</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="combat-stat">
+                                    <div class="h4" id="speed">30</div>
+                                    <small>Deslocamento</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <label class="form-label">Pontos de Vida Máximos</label>
+                                <input type="number" class="form-control" id="maxHP" min="1" value="8" readonly>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Pontos de Vida Atuais</label>
+                                <input type="number" class="form-control" id="currentHP" min="0" value="8">
+                            </div>
+                        </div>
+
+
+                        <div class="row mt-3">
+    <div class="col-4">
+        <label class="form-label">PV Temporários</label>
+        <input type="number" class="form-control" id="tempHP" min="0" value="0">
+    </div>
+    <div class="col-4">
+        <label class="form-label">Inspiração</label>
+        <div class="form-check form-switch mt-2">
+            <input class="form-check-input" type="checkbox" id="inspiration">
+            <label class="form-check-label" for="inspiration">Ativo</label>
+        </div>
+    </div>
+    <div class="col-4">
+        <label class="form-label">Ações</label>
+        <div class="d-grid gap-1">
+            <button class="btn btn-sm btn-danger" onclick="takeDamage()">Dano</button>
+            <button class="btn btn-sm btn-success" onclick="heal()">Cura</button>
+        </div>
+    </div>
+
+
+                       <div class="row mt-3" id="deathSavesSection" style="display: none;">
+                            <div class="col-12">
+                                <label class="form-label">Salvaguardas Contra Morte</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small class="text-success">Sucessos</small>
+                                        <div class="d-flex gap-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="deathSuccess1">
+                                                <label class="form-check-label" for="deathSuccess1">1</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="deathSuccess2">
+                                                <label class="form-check-label" for="deathSuccess2">2</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="deathSuccess3">
+                                                <label class="form-check-label" for="deathSuccess3">3</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="text-danger">Falhas</small>
+                                        <div class="d-flex gap-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="deathFail1">
+                                                <label class="form-check-label" for="deathFail1">1</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="deathFail2">
+                                                <label class="form-check-label" for="deathFail2">2</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="deathFail3">
+                                                <label class="form-check-label" for="deathFail3">3</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <button class="btn btn-sm btn-primary" onclick="rollDeathSave()">
+                                        <i class="bi bi-dice-6"></i> Rolar Salvaguarda
+                                    </button>
+                                    <button class="btn btn-sm btn-success" onclick="stabilizeCharacter()">
+                                        <i class="bi bi-heart-pulse"></i> Estabilizar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+
+</div>
+
+
+
+                        
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <label class="form-label">Dados de Vida</label>
+                                <input type="text" class="form-control" id="hitDice" placeholder="1d8" value="1d8" readonly>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Bônus de Proficiência</label>
+                                <input type="number" class="form-control" id="proficiencyBonus" min="2" value="2" readonly>
+                            </div>
+                        </div>
+
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <label class="form-label">Testes de Resistência</label>
+                                <div id="savingThrows" class="d-flex flex-wrap gap-2">
+                                    <!-- Saving throws will be populated -->
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <label class="form-label">Rolagens Rápidas</label>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="rollInitiative()">
+                                        <i class="bi bi-stopwatch"></i> Iniciativa
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success" onclick="rollAbilityCheck('strength')">
+                                        <i class="bi bi-muscle"></i> Força
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning" onclick="rollAbilityCheck('dexterity')">
+                                        <i class="bi bi-lightning"></i> Destreza
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info" onclick="rollAbilityCheck('constitution')">
+                                        <i class="bi bi-heart"></i> Constituição
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="rollSkillCheck('Percepção')">
+                                        <i class="bi bi-eye"></i> Percepção
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-dark" onclick="rollSkillCheck('Furtividade')">
+                                        <i class="bi bi-person-walking"></i> Furtividade
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+        <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="bi bi-sword"></i> Armas</h5>
+                        <button class="btn btn-sm btn-outline-primary" onclick="addWeapon()">
+                            <i class="bi bi-plus"></i> Adicionar Arma
+                        </button>
+                    </div>
+                    <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                        <div id="weaponsList">
+                            <!-- Weapons will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <!-- Additional Info -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="bi bi-journal-text"></i> Equipamentos</h5>
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="generateStartingEquipment()">
+                                        <i class="bi bi-magic"></i> Gerar Inicial
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info" onclick="calculateEquipmentWeight()">
+                                        <i class="bi bi-speedometer"></i> Calcular Peso
+                                    </button>
+                                </div>
+
+
+
+
+
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <textarea class="form-control" id="equipment" rows="6" placeholder="Equipamentos serão preenchidos automaticamente..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-star"></i> Características Raciais</h5>
+                    </div>
+                    <div class="card-body">
+                        <textarea class="form-control" id="racialFeatures" rows="6" placeholder="Características raciais aparecerão aqui..." readonly></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-gear"></i> Características de Classe</h5>
+                    </div>
+                    <div class="card-body">
+                        <textarea class="form-control" id="classFeatures" rows="6" placeholder="Características de classe aparecerão aqui..." readonly></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spells Section (for spellcasters) -->
+        <div class="row mt-4" id="spellsSection" style="display: none;">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="bi bi-magic"></i> Magias</h5>
+                <button class="btn btn-sm btn-outline-primary" onclick="resetSpellSlots()">
+                    <i class="bi bi-arrow-clockwise"></i> Restaurar Slots
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Atributo de Conjuração</label>
+                        <input type="text" class="form-control" id="spellcastingAbility" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">CD de Resistência</label>
+                        <input type="number" class="form-control" id="spellSaveDC" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Bônus de Ataque</label>
+                        <input type="text" class="form-control" id="spellAttackBonus" readonly>
+                    </div>
+                </div>
+                
+                <div id="spellLevelTabs" class="mt-3">
+                    <!-- Tabs de níveis de magia serão geradas aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- Character List Modal -->
+        <div class="modal fade" id="characterModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Personagens Salvos</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="characterList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Game data from D&D 5e Player's Handbook
+        const gameData = {
+            races: {
+                'Anão da Colina': {
+                    abilityBonus: { constitution: 2, wisdom: 1 },
+                    speed: 25,
+                    features: 'Visão no Escuro (18m), Resistência Anã, Proficiência com Machados/Martelos, Conhecimento em Pedras, Pontos de Vida Extras (+1 por nível)',
+                    languages: ['Comum', 'Anão']
+                },
+                'Anão da Montanha': {
+                    abilityBonus: { constitution: 2, strength: 2 },
+                    speed: 25,
+                    features: 'Visão no Escuro (18m), Resistência Anã, Proficiência com Machados/Martelos, Proficiência com Armaduras Leves e Médias',
+                    languages: ['Comum', 'Anão']
+                },
+                'Elfo Alto': {
+                    abilityBonus: { dexterity: 2, intelligence: 1 },
+                    speed: 30,
+                    features: 'Visão no Escuro (18m), Sentidos Aguçados, Ancestralidade Élfica, Transe, Proficiência com Espadas e Arcos, Truque de Mago',
+                    languages: ['Comum', 'Élfico'],
+                    skills: ['Percepção']
+                },
+                'Elfo da Floresta': {
+                    abilityBonus: { dexterity: 2, wisdom: 1 },
+                    speed: 30,
+                    features: 'Visão no Escuro (18m), Sentidos Aguçados, Ancestralidade Élfica, Transe, Proficiência com Espadas e Arcos, Pé Ligeiro, Máscara da Natureza',
+                    languages: ['Comum', 'Élfico'],
+                    skills: ['Percepção']
+                },
+                'Halfling Pé Peludo': {
+                    abilityBonus: { dexterity: 2, constitution: 1 },
+                    speed: 25,
+                    features: 'Sortudo, Bravura, Agilidade Halfling, Furtividade Natural',
+                    languages: ['Comum', 'Halfling']
+                },
+                'Halfling Robusto': {
+                    abilityBonus: { dexterity: 2, constitution: 1 },
+                    speed: 25,
+                    features: 'Sortudo, Bravura, Agilidade Halfling, Resistência Robusta',
+                    languages: ['Comum', 'Halfling']
+                },
+                'Humano': {
+                    abilityBonus: { strength: 1, dexterity: 1, constitution: 1, intelligence: 1, wisdom: 1, charisma: 1 },
+                    speed: 30,
+                    features: 'Perícia e Idioma Extras',
+                    languages: ['Comum'],
+                    extraSkill: 1
+                },
+                'Draconato': {
+                    abilityBonus: { strength: 2, charisma: 1 },
+                    speed: 30,
+                    features: 'Ancestralidade Dracônica, Sopro Dracônico, Resistência a Dano',
+                    languages: ['Comum', 'Dracônico']
+                },
+                'Gnomo da Floresta': {
+                    abilityBonus: { intelligence: 2, dexterity: 1 },
+                    speed: 25,
+                    features: 'Visão no Escuro (18m), Esperteza Gnômica, Ilusionista Natural, Falar com Bestas Pequenas, Conhecimento em Mecânica',
+                    languages: ['Comum', 'Gnômico']
+                },
+                'Meio-Elfo': {
+                    abilityBonus: { charisma: 2 },
+                    speed: 30,
+                    features: 'Visão no Escuro (18m), Ancestralidade Élfica, Perícias Versáteis (2 perícias extras)',
+                    languages: ['Comum', 'Élfico'],
+                    extraSkills: 2
+                },
+                'Meio-Orc': {
+                    abilityBonus: { strength: 2, constitution: 1 },
+                    speed: 30,
+                    features: 'Visão no Escuro (18m), Resistência Implacável, Ataques Selvagens',
+                    languages: ['Comum', 'Orc'],
+                    skills: ['Intimidação']
+                },
+                'Tiefling': {
+                    abilityBonus: { intelligence: 1, charisma: 2 },
+                    speed: 30,
+                    features: 'Visão no Escuro (18m), Resistência Infernal, Legado Infernal (Taumaturgia, Repreensão Infernal, Escuridão)',
+                    languages: ['Comum', 'Infernal']
+                }
+            },
+            
+            classes: {
+                'Bárbaro': {
+                    hitDie: 12,
+                    primaryAbility: ['strength'],
+                    savingThrows: ['strength', 'constitution'],
+                    skillChoices: 2,
+                    skillList: ['Adestrar Animais', 'Atletismo', 'Intimidação', 'Natureza', 'Percepção', 'Sobrevivência'],
+                    features: 'Fúria (2/descanso longo), Defesa sem Armadura',
+                    spellcaster: false
+                },
+                'Bardo': {
+                    hitDie: 8,
+                    primaryAbility: ['charisma'],
+                    savingThrows: ['dexterity', 'charisma'],
+                    skillChoices: 3,
+                    skillList: Object.keys({
+                        'Acrobacia': 'dexterity', 'Adestrar Animais': 'wisdom', 'Arcanismo': 'intelligence',
+                        'Atletismo': 'strength', 'Atuação': 'charisma', 'Enganação': 'charisma',
+                        'Furtividade': 'dexterity', 'História': 'intelligence', 'Insight': 'wisdom',
+                        'Intimidação': 'charisma', 'Investigação': 'intelligence', 'Medicina': 'wisdom',
+                        'Natureza': 'intelligence', 'Percepção': 'wisdom', 'Persuasão': 'charisma',
+                        'Prestidigitação': 'dexterity', 'Religião': 'intelligence', 'Sobrevivência': 'wisdom'
+                    }),
+                    features: 'Conjuração, Inspiração Bárdica (2 usos)',
+                    spellcaster: true,
+                    spellcastingAbility: 'charisma'
+                },
+                'Bruxo': {
+                    hitDie: 8,
+                    primaryAbility: ['charisma'],
+                    savingThrows: ['wisdom', 'charisma'],
+                    skillChoices: 2,
+                    skillList: ['Arcanismo', 'Enganação', 'História', 'Intimidação', 'Investigação', 'Natureza', 'Religião'],
+                    features: 'Magia Patronal, Invocações Místicas',
+                    spellcaster: true,
+                    spellcastingAbility: 'charisma'
+                },
+                'Clérigo': {
+                    hitDie: 8,
+                    primaryAbility: ['wisdom'],
+                    savingThrows: ['wisdom', 'charisma'],
+                    skillChoices: 2,
+                    skillList: ['História', 'Insight', 'Medicina', 'Persuasão', 'Religião'],
+                    features: 'Conjuração, Canalizar Divindade',
+                    spellcaster: true,
+                    spellcastingAbility: 'wisdom'
+                },
+                'Druida': {
+                    hitDie: 8,
+                    primaryAbility: ['wisdom'],
+                    savingThrows: ['intelligence', 'wisdom'],
+                    skillChoices: 2,
+                    skillList: ['Arcanismo', 'Adestrar Animais', 'Insight', 'Medicina', 'Natureza', 'Percepção', 'Religião', 'Sobrevivência'],
+                    features: 'Druidismo, Conjuração',
+                    spellcaster: true,
+                    spellcastingAbility: 'wisdom'
+                },
+                'Feiticeiro': {
+                    hitDie: 6,
+                    primaryAbility: ['charisma'],
+                    savingThrows: ['constitution', 'charisma'],
+                    skillChoices: 2,
+                    skillList: ['Arcanismo', 'Enganação', 'Insight', 'Intimidação', 'Persuasão', 'Religião'],
+                    features: 'Conjuração, Origem Sorciosa, Pontos de Feitiçaria',
+                    spellcaster: true,
+                    spellcastingAbility: 'charisma'
+                },
+                'Guerreiro': {
+                    hitDie: 10,
+                    primaryAbility: ['strength', 'dexterity'],
+                    savingThrows: ['strength', 'constitution'],
+                    skillChoices: 2,
+                    skillList: ['Acrobacia', 'Adestrar Animais', 'Atletismo', 'História', 'Insight', 'Intimidação', 'Percepção', 'Sobrevivência'],
+                    features: 'Segundo Fôlego, Estilo de Luta',
+                    spellcaster: false
+                },
+                'Ladino': {
+                    hitDie: 8,
+                    primaryAbility: ['dexterity'],
+                    savingThrows: ['dexterity', 'intelligence'],
+                    skillChoices: 4,
+                    skillList: ['Acrobacia', 'Atletismo', 'Enganação', 'Furtividade', 'Insight', 'Intimidação', 'Investigação', 'Percepção', 'Atuação', 'Persuasão', 'Prestidigitação'],
+                    features: 'Especialização, Ataque Furtivo (1d6), Gíria de Ladrão',
+                    spellcaster: false
+                },
+                'Mago': {
+                    hitDie: 6,
+                    primaryAbility: ['intelligence'],
+                    savingThrows: ['intelligence', 'wisdom'],
+                    skillChoices: 2,
+                    skillList: ['Arcanismo', 'História', 'Insight', 'Investigação', 'Medicina', 'Religião'],
+                    features: 'Conjuração, Ritual de Conjuração, Recuperação Arcana',
+                    spellcaster: true,
+                    spellcastingAbility: 'intelligence'
+                },
+                'Monge': {
+                    hitDie: 8,
+                    primaryAbility: ['dexterity', 'wisdom'],
+                    savingThrows: ['strength', 'dexterity'],
+                    skillChoices: 2,
+                    skillList: ['Acrobacia', 'Atletismo', 'História', 'Insight', 'Religião', 'Furtividade'],
+                    features: 'Defesa sem Armadura, Artes Marciais',
+                    spellcaster: false
+                },
+                'Paladino': {
+                    hitDie: 10,
+                    primaryAbility: ['strength', 'charisma'],
+                    savingThrows: ['wisdom', 'charisma'],
+                    skillChoices: 2,
+                    skillList: ['Atletismo', 'Insight', 'Intimidação', 'Medicina', 'Persuasão', 'Religião'],
+                    features: 'Sentir o Mal e o Bem, Cura pelas Mãos',
+                    spellcaster: false
+                },
+                'Patrulheiro': {
+                    hitDie: 10,
+                    primaryAbility: ['dexterity', 'wisdom'],
+                    savingThrows: ['strength', 'dexterity'],
+                    skillChoices: 3,
+                    skillList: ['Adestrar Animais', 'Atletismo', 'Insight', 'Investigação', 'Natureza', 'Percepção', 'Furtividade', 'Sobrevivência'],
+                    features: 'Inimigo Favorito, Terreno Favorito',
+                    spellcaster: false
+                }
+            },
+            
+            backgrounds: {
+                'Acólito': {
+                    skillProficiencies: ['Insight', 'Religião'],
+                    languages: 2,
+                    equipment: 'Símbolo sagrado, livro de orações, 5 varetas de incenso, vestes, roupas comuns, algibeira com 15 po',
+                    feature: 'Abrigo dos Fiéis'
+                },
+                'Criminoso': {
+                    skillProficiencies: ['Enganação', 'Furtividade'],
+                    toolProficiencies: ['Kit de Ladrão', 'Jogo'],
+                    equipment: 'Pé de cabra, roupas escuras com capuz, algibeira com 15 po',
+                    feature: 'Contato Criminoso'
+                },
+                'Artesão da Guilda': {
+                    skillProficiencies: ['Insight', 'Persuasão'],
+                    toolProficiencies: ['Ferramentas de Artesão'],
+                    languages: 1,
+                    equipment: 'Ferramentas de artesão, carta de apresentação da guilda, roupas de viajante, algibeira com 15 po',
+                    feature: 'Membro da Guilda'
+                },
+                'Eremita': {
+                    skillProficiencies: ['Medicina', 'Religião'],
+                    toolProficiencies: ['Kit de Herbalismo'],
+                    languages: 1,
+                    equipment: 'Kit de herbalismo, pergaminho, roupas, algibeira com 5 po',
+                    feature: 'Descoberta'
+                },
+                'Herói do Povo': {
+                    skillProficiencies: ['Adestrar Animais', 'Sobrevivência'],
+                    toolProficiencies: ['Ferramentas de Artesão', 'Veículos Terrestres'],
+                    equipment: 'Ferramentas de artesão, pá, roupas, algibeira com 10 po',
+                    feature: 'Hospitalidade Rústica'
+                },
+                'Nobre': {
+                    skillProficiencies: ['História', 'Persuasão'],
+                    toolProficiencies: ['Jogo'],
+                    languages: 1,
+                    equipment: 'Roupas finas, anel com selo, pergaminho de linhagem, algibeira com 25 po',
+                    feature: 'Posição de Privilégio'
+                },
+                'Forasteiro': {
+                    skillProficiencies: ['Atletismo', 'Sobrevivência'],
+                    toolProficiencies: ['Instrumento Musical'],
+                    languages: 1,
+                    equipment: 'Cajado, armadilha de caça, peles de animal, roupas de viajante, algibeira com 10 po',
+                    feature: 'Andarilho'
+                },
+                'Sábio': {
+                    skillProficiencies: ['Arcanismo', 'História'],
+                    languages: 2,
+                    equipment: 'Tinta e pena, adaga pequena, carta de colega morto, roupas comuns, algibeira com 10 po',
+                    feature: 'Pesquisador'
+                },
+                'Marinheiro': {
+                    skillProficiencies: ['Atletismo', 'Percepção'],
+                    toolProficiencies: ['Navegador', 'Veículos Aquáticos'],
+                    equipment: 'Belaying pin, 15m de corda de seda, amuleto da sorte, roupas comuns, algibeira com 10 po',
+                    feature: 'Passagem de Navio'
+                },
+                'Soldado': {
+                    skillProficiencies: ['Atletismo', 'Intimidação'],
+                    toolProficiencies: ['Veículos Terrestres', 'Jogo'],
+                    equipment: 'Insígnia de patente, troféu de inimigo, baralho, roupas comuns, algibeira com 10 po',
+                    feature: 'Patente Militar'
+                }
+            }
+        };
+
+        // Skills data with their associated abilities
+        const skills = {
+            'Acrobacia': 'dexterity',
+            'Adestrar Animais': 'wisdom',
+            'Arcanismo': 'intelligence',
+            'Atletismo': 'strength',
+            'Atuação': 'charisma',
+            'Enganação': 'charisma',
+            'Furtividade': 'dexterity',
+            'História': 'intelligence',
+            'Insight': 'wisdom',
+            'Intimidação': 'charisma',
+            'Investigação': 'intelligence',
+            'Medicina': 'wisdom',
+            'Natureza': 'intelligence',
+            'Percepção': 'wisdom',
+            'Persuasão': 'charisma',
+            'Prestidigitação': 'dexterity',
+            'Religião': 'intelligence',
+            'Sobrevivência': 'wisdom'
+        };
+
+        let characters = JSON.parse(localStorage.getItem('dnd_characters') || '[]');
+        let currentCharacter = null;
+        let racialBonuses = {};
+        let availableSkillChoices = 0;
+        let classSkillChoices = 0;
+
+
+
+
+
+
+
+// Sistema de Armas
+        let weapons = [];
+
+        // Dados de armas básicas do D&D 5e
+        const weaponData = {
+            // Armas Simples Corpo a Corpo
+            'Adaga': { damage: '1d4', type: 'perfurante', properties: 'Arremesso (6/18), Sutil, Leve', category: 'simple' },
+            'Clava': { damage: '1d4', type: 'concussão', properties: 'Leve', category: 'simple' },
+            'Martelo Leve': { damage: '1d4', type: 'concussão', properties: 'Arremesso (6/18), Leve', category: 'simple' },
+            'Azagaia': { damage: '1d6', type: 'perfurante', properties: 'Arremesso (9/36)', category: 'simple' },
+            'Lança': { damage: '1d6', type: 'perfurante', properties: 'Arremesso (6/18), Versátil (1d8)', category: 'simple' },
+            'Cajado': { damage: '1d6', type: 'concussão', properties: 'Versátil (1d8)', category: 'simple' },
+            
+            // Armas Simples à Distância
+            'Besta Leve': { damage: '1d8', type: 'perfurante', properties: 'Munição (24/96), Carregamento, Duas Mãos', category: 'simple' },
+            'Arco Curto': { damage: '1d6', type: 'perfurante', properties: 'Munição (24/96), Duas Mãos', category: 'simple' },
+            'Funda': { damage: '1d4', type: 'concussão', properties: 'Munição (9/36)', category: 'simple' },
+            
+            // Armas Marciais Corpo a Corpo
+            'Espada Longa': { damage: '1d8', type: 'cortante', properties: 'Versátil (1d10)', category: 'martial' },
+            'Rapieira': { damage: '1d8', type: 'perfurante', properties: 'Sutil', category: 'martial' },
+            'Cimitarra': { damage: '1d6', type: 'cortante', properties: 'Sutil, Leve', category: 'martial' },
+            'Machado de Guerra': { damage: '1d8', type: 'cortante', properties: 'Versátil (1d10)', category: 'martial' },
+            'Martelo de Guerra': { damage: '1d8', type: 'concussão', properties: 'Versátil (1d10)', category: 'martial' },
+            'Alabarda': { damage: '1d10', type: 'cortante', properties: 'Pesada, Alcance, Duas Mãos', category: 'martial' },
+            'Machado Duplo': { damage: '1d12', type: 'cortante', properties: 'Pesada, Duas Mãos', category: 'martial' },
+            'Espada Grande': { damage: '2d6', type: 'cortante', properties: 'Pesada, Duas Mãos', category: 'martial' },
+            
+            // Armas Marciais à Distância
+            'Arco Longo': { damage: '1d8', type: 'perfurante', properties: 'Munição (45/180), Pesada, Duas Mãos', category: 'martial' },
+            'Besta Pesada': { damage: '1d10', type: 'perfurante', properties: 'Munição (30/120), Pesada, Carregamento, Duas Mãos', category: 'martial' },
+            'Besta de Mão': { damage: '1d6', type: 'perfurante', properties: 'Munição (9/36), Leve, Carregamento', category: 'martial' }
+        };
+
+        function addWeapon() {
+            const weaponId = 'weapon_' + Date.now();
+            const weapon = {
+                id: weaponId,
+                name: '',
+                damage: '1d8',
+                damageType: 'cortante',
+                attackBonus: 0,
+                equipped: false,
+                ability: 'strength',
+                properties: ''
+            };
+            
+            weapons.push(weapon);
+            renderWeapons();
+        }
+
+        function removeWeapon(weaponId) {
+            weapons = weapons.filter(w => w.id !== weaponId);
+            renderWeapons();
+        }
+
+        function toggleWeaponEquipped(weaponId) {
+            const weapon = weapons.find(w => w.id === weaponId);
+            if (weapon) {
+                weapon.equipped = !weapon.equipped;
+                updateWeaponDisplay(weaponId);
+            }
+        }
+
+        function updateWeaponDisplay(weaponId) {
+            const weapon = weapons.find(w => w.id === weaponId);
+            if (!weapon) return;
+
+            const equippedIndicator = document.getElementById(weaponId + '_equipped');
+            if (equippedIndicator) {
+                equippedIndicator.classList.toggle('equipped', weapon.equipped);
+            }
+        }
+
+        function updateWeaponData(weaponId, field, value) {
+            const weapon = weapons.find(w => w.id === weaponId);
+            if (weapon) {
+                weapon[field] = value;
+                
+                // Auto-preencher dados se for uma arma conhecida
+                if (field === 'name' && weaponData[value]) {
+                    const data = weaponData[value];
+                    weapon.damage = data.damage;
+                    weapon.damageType = data.type;
+                    weapon.properties = data.properties;
+                    
+                    // Atualizar os campos na interface
+                    document.getElementById(weaponId + '_damage').value = data.damage;
+                    document.getElementById(weaponId + '_damageType').value = data.type;
+                    document.getElementById(weaponId + '_properties').value = data.properties;
+                    
+                    // Determinar habilidade padrão baseada na arma
+                    if (data.properties.includes('Sutil') || data.properties.includes('Munição')) {
+                        weapon.ability = 'dexterity';
+                        document.getElementById(weaponId + '_ability').value = 'dexterity';
+                    }
+                }
+                
+                updateWeaponAttackBonus(weaponId);
+            }
+        }
+
+        function updateWeaponAttackBonus(weaponId) {
+            const weapon = weapons.find(w => w.id === weaponId);
+            if (!weapon) return;
+
+            const ability = weapon.ability;
+            const baseValue = parseInt(document.getElementById(ability).value);
+            const racialBonus = racialBonuses[ability] || 0;
+            const totalValue = baseValue + racialBonus;
+            const abilityMod = Math.floor((totalValue - 10) / 2);
+            const proficiencyBonus = parseInt(document.getElementById('proficiencyBonus').value || 2);
+            
+            // Assumir proficiência (pode ser expandido para verificar proficiências reais)
+            weapon.attackBonus = abilityMod + proficiencyBonus;
+            
+            const bonusDisplay = document.getElementById(weaponId + '_attackBonus');
+            if (bonusDisplay) {
+                bonusDisplay.textContent = weapon.attackBonus >= 0 ? `+${weapon.attackBonus}` : `${weapon.attackBonus}`;
+            }
+        }
+
+        function rollWeaponAttack(weaponId) {
+            const weapon = weapons.find(w => w.id === weaponId);
+            if (!weapon) return;
+
+            const attackRoll = rollDice(20, 1, weapon.attackBonus);
+            const criticalHit = attackRoll.rolls[0] === 20;
+            const criticalMiss = attackRoll.rolls[0] === 1;
+            
+            let message = `🎯 ${weapon.name}\n`;
+            message += `Ataque: ${attackRoll.rolls[0]} + ${weapon.attackBonus} = ${attackRoll.total}`;
+            
+            if (criticalHit) {
+                message += ' (CRÍTICO!)';
+            } else if (criticalMiss) {
+                message += ' (FALHA CRÍTICA!)';
+            }
+            
+            alert(message);
+        }
+
+        function rollWeaponDamage(weaponId) {
+            const weapon = weapons.find(w => w.id === weaponId);
+            if (!weapon) return;
+
+            const ability = weapon.ability;
+            const baseValue = parseInt(document.getElementById(ability).value);
+            const racialBonus = racialBonuses[ability] || 0;
+            const totalValue = baseValue + racialBonus;
+            const abilityMod = Math.floor((totalValue - 10) / 2);
+
+            // Parse damage dice (ex: "1d8" -> 1d8)
+            const diceMatch = weapon.damage.match(/(\d+)d(\d+)(\+\d+)?/);
+            if (!diceMatch) {
+                alert('Formato de dado inválido!');
+                return;
+            }
+
+            const diceCount = parseInt(diceMatch[1]);
+            const diceSides = parseInt(diceMatch[2]);
+            const bonusDamage = diceMatch[3] ? parseInt(diceMatch[3]) : 0;
+
+            const damageRoll = rollDice(diceSides, diceCount, abilityMod + bonusDamage);
+            
+            let message = `⚔️ ${weapon.name} - Dano\n`;
+            message += `Dados: ${damageRoll.rolls.join(' + ')}`;
+            if (abilityMod + bonusDamage !== 0) {
+                message += ` + ${abilityMod + bonusDamage}`;
+            }
+            message += ` = ${damageRoll.total} (${weapon.damageType})`;
+            
+            alert(message);
+        }
+
+        function renderWeapons() {
+            const container = document.getElementById('weaponsList');
+            container.innerHTML = '';
+
+            if (weapons.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center">Nenhuma arma adicionada</p>';
+                return;
+            }
+
+            weapons.forEach(weapon => {
+                const weaponDiv = document.createElement('div');
+                weaponDiv.className = 'weapon-item';
+                weaponDiv.innerHTML = `
+                    <div class="equipped-indicator ${weapon.equipped ? 'equipped' : ''}" 
+                         onclick="toggleWeaponEquipped('${weapon.id}')" 
+                         id="${weapon.id}_equipped"
+                         title="Equipada"></div>
+                    
+                    <div class="flex-grow-1">
+                        <div class="weapon-controls">
+                            <select class="form-select form-select-sm" 
+                                    onchange="updateWeaponData('${weapon.id}', 'name', this.value)"
+                                    style="min-width: 150px;">
+                                <option value="">Selecionar Arma</option>
+                                <optgroup label="Simples Corpo a Corpo">
+                                    ${Object.keys(weaponData).filter(w => weaponData[w].category === 'simple' && !weaponData[w].properties.includes('Munição')).map(w => 
+                                        `<option value="${w}" ${weapon.name === w ? 'selected' : ''}>${w}</option>`
+                                    ).join('')}
+                                </optgroup>
+                                <optgroup label="Simples à Distância">
+                                    ${Object.keys(weaponData).filter(w => weaponData[w].category === 'simple' && weaponData[w].properties.includes('Munição')).map(w => 
+                                        `<option value="${w}" ${weapon.name === w ? 'selected' : ''}>${w}</option>`
+                                    ).join('')}
+                                </optgroup>
+                                <optgroup label="Marciais Corpo a Corpo">
+                                    ${Object.keys(weaponData).filter(w => weaponData[w].category === 'martial' && !weaponData[w].properties.includes('Munição')).map(w => 
+                                        `<option value="${w}" ${weapon.name === w ? 'selected' : ''}>${w}</option>`
+                                    ).join('')}
+                                </optgroup>
+                                <optgroup label="Marciais à Distância">
+                                    ${Object.keys(weaponData).filter(w => weaponData[w].category === 'martial' && weaponData[w].properties.includes('Munição')).map(w => 
+                                        `<option value="${w}" ${weapon.name === w ? 'selected' : ''}>${w}</option>`
+                                    ).join('')}
+                                </optgroup>
+                            </select>
+                            
+                            <input type="text" class="form-control form-control-sm" 
+                                   placeholder="Dano (ex: 1d8)" value="${weapon.damage}"
+                                   id="${weapon.id}_damage"
+                                   onchange="updateWeaponData('${weapon.id}', 'damage', this.value)">
+                            
+                            <select class="form-select form-select-sm" 
+                                    onchange="updateWeaponData('${weapon.id}', 'damageType', this.value)"
+                                    id="${weapon.id}_damageType">
+                                <option value="cortante" ${weapon.damageType === 'cortante' ? 'selected' : ''}>Cortante</option>
+                                <option value="perfurante" ${weapon.damageType === 'perfurante' ? 'selected' : ''}>Perfurante</option>
+                                <option value="concussão" ${weapon.damageType === 'concussão' ? 'selected' : ''}>Concussão</option>
+                            </select>
+                            
+                            <select class="form-select form-select-sm" 
+                                    onchange="updateWeaponData('${weapon.id}', 'ability', this.value)"
+                                    id="${weapon.id}_ability" title="Habilidade para ataque">
+                                <option value="strength" ${weapon.ability === 'strength' ? 'selected' : ''}>FOR</option>
+                                <option value="dexterity" ${weapon.ability === 'dexterity' ? 'selected' : ''}>DES</option>
+                            </select>
+                            
+                            <span class="badge bg-secondary" id="${weapon.id}_attackBonus" title="Bônus de ataque">+0</span>
+                            
+                            <button class="btn btn-sm btn-primary weapon-roll-btn" 
+                                    onclick="rollWeaponAttack('${weapon.id}')" title="Rolar ataque">
+                                <i class="bi bi-dice-6"></i> Ataque
+                            </button>
+                            
+                            <button class="btn btn-sm btn-danger weapon-roll-btn" 
+                                    onclick="rollWeaponDamage('${weapon.id}')" title="Rolar dano">
+                                <i class="bi bi-lightning"></i> Dano
+                            </button>
+                            
+                            <button class="btn btn-sm btn-outline-danger" 
+                                    onclick="removeWeapon('${weapon.id}')" title="Remover arma">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="mt-1">
+                            <input type="text" class="form-control form-control-sm" 
+                                   placeholder="Propriedades da arma" value="${weapon.properties}"
+                                   id="${weapon.id}_properties"
+                                   onchange="updateWeaponData('${weapon.id}', 'properties', this.value)">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(weaponDiv);
+                
+                // Atualizar bônus de ataque
+                updateWeaponAttackBonus(weapon.id);
+            });
+        }
+
+        function updateAllWeaponBonuses() {
+            weapons.forEach(weapon => {
+                updateWeaponAttackBonus(weapon.id);
+            });
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+ // Sistema de Modo Escuro
+        function toggleDarkMode() {
+            const body = document.body;
+            const isDark = body.classList.toggle('dark-mode');
+            const btn = document.getElementById('darkModeBtn');
+            
+            if (isDark) {
+                btn.innerHTML = '<i class="bi bi-sun-fill"></i>';
+                btn.title = 'Alternar para modo claro';
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                btn.innerHTML = '<i class="bi bi-moon-fill"></i>';
+                btn.title = 'Alternar para modo escuro';
+                localStorage.setItem('darkMode', 'false');
+            }
+        }
+
+        function initDarkMode() {
+            const savedMode = localStorage.getItem('darkMode');
+            if (savedMode === 'true') {
+                document.body.classList.add('dark-mode');
+                const btn = document.getElementById('darkModeBtn');
+                btn.innerHTML = '<i class="bi bi-sun-fill"></i>';
+                btn.title = 'Alternar para modo claro';
+            }
+        }
+
+
+
+
+
+
+
+
+
+// Sistema de Salvaguardas Contra Morte
+        function rollDeathSave() {
+            const roll = rollDice(20, 1, 0);
+            const result = roll.rolls[0];
+            
+            let message = `🎲 Salvaguarda Contra Morte: ${result}`;
+            
+            if (result === 20) {
+                message += '\n✨ SUCESSO CRÍTICO! Você recupera 1 PV!';
+                const currentHP = parseInt(document.getElementById('currentHP').value);
+                document.getElementById('currentHP').value = Math.max(1, currentHP);
+                hideDeathSaves();
+            } else if (result === 1) {
+                message += '\n💀 FALHA CRÍTICA! Conta como 2 falhas!';
+                // Marcar automaticamente uma falha adicional se possível
+                markDeathSave('fail', 2);
+            } else if (result >= 10) {
+                message += '\n✅ Sucesso!';
+                markDeathSave('success', 1);
+            } else {
+                message += '\n❌ Falha!';
+                markDeathSave('fail', 1);
+            }
+            
+            alert(message);
+            checkDeathSaveStatus();
+        }
+
+        function markDeathSave(type, count = 1) {
+            for (let i = 1; i <= 3 && count > 0; i++) {
+                const checkbox = document.getElementById(`death${type === 'success' ? 'Success' : 'Fail'}${i}`);
+                if (checkbox && !checkbox.checked) {
+                    checkbox.checked = true;
+                    count--;
+                }
+            }
+        }
+
+        function checkDeathSaveStatus() {
+            const successes = document.querySelectorAll('[id^="deathSuccess"]:checked').length;
+            const failures = document.querySelectorAll('[id^="deathFail"]:checked').length;
+            
+            if (successes >= 3) {
+                alert('🎉 Você se estabilizou! Não precisa mais rolar salvaguardas contra morte.');
+                hideDeathSaves();
+            } else if (failures >= 3) {
+                alert('💀 Seu personagem morreu... Que os deuses tenham piedade de sua alma.');
+            }
+        }
+
+        function stabilizeCharacter() {
+            if (confirm('Estabilizar o personagem? (Isso limpa as salvaguardas contra morte)')) {
+                clearDeathSaves();
+                hideDeathSaves();
+                alert('✨ Personagem estabilizado!');
+            }
+        }
+
+        function clearDeathSaves() {
+            for (let i = 1; i <= 3; i++) {
+                const successCheck = document.getElementById(`deathSuccess${i}`);
+                const failCheck = document.getElementById(`deathFail${i}`);
+                if (successCheck) successCheck.checked = false;
+                if (failCheck) failCheck.checked = false;
+            }
+        }
+
+        function showDeathSaves() {
+            document.getElementById('deathSavesSection').style.display = 'block';
+        }
+
+        function hideDeathSaves() {
+            document.getElementById('deathSavesSection').style.display = 'none';
+            clearDeathSaves();
+        }
+
+        // Modificar a função takeDamage para mostrar salvaguardas quando necessário
+        function takeDamage() {
+            const damage = prompt('Quantidade de dano:');
+            if (damage && !isNaN(damage)) {
+                const damageAmount = parseInt(damage);
+                let tempHP = parseInt(document.getElementById('tempHP').value || 0);
+                let currentHP = parseInt(document.getElementById('currentHP').value);
+                
+                if (tempHP > 0) {
+                    const tempDamage = Math.min(damageAmount, tempHP);
+                    tempHP -= tempDamage;
+                    const remainingDamage = damageAmount - tempDamage;
+                    currentHP = Math.max(0, currentHP - remainingDamage);
+                    
+                    document.getElementById('tempHP').value = tempHP;
+                    alert(`${tempDamage} absorvido por PV temporários, ${remainingDamage} de dano real.`);
+                } else {
+                    currentHP = Math.max(0, currentHP - damageAmount);
+                    alert(`${damageAmount} pontos de dano aplicados.`);
+                }
+                
+                document.getElementById('currentHP').value = currentHP;
+                
+                if (currentHP === 0) {
+                    alert('⚠️ Personagem inconsciente! Comece as salvaguardas contra morte!');
+                    showDeathSaves();
+                } else {
+                    hideDeathSaves();
+                }
+            }
+        }
+
+        function heal() {
+            const healing = prompt('Quantidade de cura:');
+            if (healing && !isNaN(healing)) {
+                const healAmount = parseInt(healing);
+                const currentHP = parseInt(document.getElementById('currentHP').value);
+                const maxHP = parseInt(document.getElementById('maxHP').value);
+                const newHP = Math.min(maxHP, currentHP + healAmount);
+                
+                document.getElementById('currentHP').value = newHP;
+                
+                if (currentHP === 0 && newHP > 0) {
+                    hideDeathSaves();
+                    alert(`${newHP - currentHP} pontos de vida restaurados. Personagem não está mais inconsciente!`);
+                } else {
+                    alert(`${newHP - currentHP} pontos de vida restaurados.`);
+                }
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Initialize the character sheet
+        function init() {
+            migrateOldCharacters();
+            populateDropdowns();
+            createSkillsList();
+            updateAllModifiers();
+            updateCombatStats();
+            createSavingThrows();
+            renderWeapons();
+            initDarkMode();
+        }
+
+        // Sistema de proficiências automáticas
+function applyAutomaticProficiencies() {
+    const selectedClass = document.getElementById('characterClass').value;
+    const selectedRace = document.getElementById('race').value;
+    const selectedBackground = document.getElementById('background').value;
+    
+    // Limpar proficiências automáticas anteriores
+    document.querySelectorAll('.proficiency-circle.auto').forEach(circle => {
+        circle.classList.remove('auto', 'active', 'disabled');
+    });
+    
+    // Aplicar proficiências raciais
+    if (selectedRace && gameData.races[selectedRace] && gameData.races[selectedRace].skills) {
+        gameData.races[selectedRace].skills.forEach(skill => {
+            const profCircle = document.getElementById(skill + '_prof');
+            if (profCircle) {
+                profCircle.classList.add('active', 'disabled', 'auto');
+                profCircle.style.backgroundColor = '#28a745';
+                profCircle.title = 'Proficiência Racial';
+            }
+        });
+    }
+    
+    // Aplicar proficiências de antecedente
+    if (selectedBackground && gameData.backgrounds[selectedBackground] && gameData.backgrounds[selectedBackground].skillProficiencies) {
+        gameData.backgrounds[selectedBackground].skillProficiencies.forEach(skill => {
+            const profCircle = document.getElementById(skill + '_prof');
+            if (profCircle) {
+                profCircle.classList.add('active', 'disabled', 'auto');
+                profCircle.style.backgroundColor = '#6f42c1';
+                profCircle.title = 'Proficiência de Antecedente';
+            }
+        });
+    }
+    
+    updateSelectedSkillsCount();
+}
+
+
+
+
+        // Populate dropdown menus
+        function populateDropdowns() {
+            const raceSelect = document.getElementById('race');
+            const classSelect = document.getElementById('characterClass');
+            const backgroundSelect = document.getElementById('background');
+
+            // Populate races
+            raceSelect.innerHTML = '<option value="">Selecione a Raça</option>';
+            Object.keys(gameData.races).forEach(race => {
+                const option = document.createElement('option');
+                option.value = race;
+                option.textContent = race;
+                raceSelect.appendChild(option);
+            });
+
+            // Populate classes
+            classSelect.innerHTML = '<option value="">Selecione a Classe</option>';
+            Object.keys(gameData.classes).forEach(className => {
+                const option = document.createElement('option');
+                option.value = className;
+                option.textContent = className;
+                classSelect.appendChild(option);
+            });
+
+            // Populate backgrounds
+            backgroundSelect.innerHTML = '<option value="">Selecione o Antecedente</option>';
+            Object.keys(gameData.backgrounds).forEach(bg => {
+                const option = document.createElement('option');
+                option.value = bg;
+                option.textContent = bg;
+                backgroundSelect.appendChild(option);
+            });
+        }
+
+// Create skills list with checkboxes
+        function createSkillsList() {
+            const skillsContainer = document.getElementById('skillsList');
+            skillsContainer.innerHTML = '';
+
+            for (const [skill, ability] of Object.entries(skills)) {
+                const skillDiv = document.createElement('div');
+                skillDiv.className = 'skill-item';
+                skillDiv.innerHTML = `
+                    <div class="proficiency-circle" onclick="toggleProficiency('${skill}')" id="${skill}_prof"></div>
+                    <div class="flex-grow-1 d-flex justify-content-between align-items-center">
+                        <div>
+                            <span>${skill}</span>
+                            <small class="text-muted ms-2">(${getAbilityAbbrev(ability)})</small>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <span class="badge bg-secondary" id="${skill}_mod">+0</span>
+                            <button class="btn btn-sm btn-outline-primary" onclick="rollSkillCheck('${skill}')" title="Rolar ${skill}">
+                                <i class="bi bi-dice-6"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                skillsContainer.appendChild(skillDiv);
+            }
+            updateSelectedSkillsCount();
+        }
+
+        // Create saving throws display
+        function createSavingThrows() {
+            const savingThrowsContainer = document.getElementById('savingThrows');
+            const abilities = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'];
+            
+            savingThrowsContainer.innerHTML = '';
+            abilities.forEach(ability => {
+                const saveDiv = document.createElement('div');
+                saveDiv.className = 'text-center';
+                saveDiv.innerHTML = `
+                    <small>${getAbilityAbbrev(ability)}</small><br>
+                    <span class="badge bg-light text-dark" id="${ability}_save">+0</span>
+                `;
+                savingThrowsContainer.appendChild(saveDiv);
+            });
+        }
+
+        // Get ability abbreviation
+        function getAbilityAbbrev(ability) {
+            const abbrevs = {
+                'strength': 'FOR',
+                'dexterity': 'DES',
+                'constitution': 'CON',
+                'intelligence': 'INT',
+                'wisdom': 'SAB',
+                'charisma': 'CAR'
+            };
+            return abbrevs[ability];
+        }
+
+        // Apply racial bonuses
+        function applyRacialBonuses() {
+            const selectedRace = document.getElementById('race').value;
+            
+
+
+            // Clear previous racial bonuses
+            clearBonusIndicators();
+            racialBonuses = {};
+            
+            if (selectedRace && gameData.races[selectedRace]) {
+                const raceData = gameData.races[selectedRace];
+                racialBonuses = raceData.abilityBonus;
+                
+                // Apply ability bonuses
+                for (const [ability, bonus] of Object.entries(raceData.abilityBonus)) {
+                    const bonusSpan = document.getElementById(ability.slice(0, 3) + 'Bonus');
+                    if (bonusSpan) {
+                        bonusSpan.textContent = `+${bonus}`;
+                    }
+                }
+                
+                // Set racial features
+                document.getElementById('racialFeatures').value = raceData.features || '';
+                
+                // Set speed
+                if (raceData.speed) {
+                    document.getElementById('speed').textContent = raceData.speed;
+                }
+                
+                // Apply racial skill proficiencies
+                if (raceData.skills) {
+                    raceData.skills.forEach(skill => {
+                        const profCircle = document.getElementById(skill + '_prof');
+                        if (profCircle) {
+                            profCircle.classList.add('active');
+                            profCircle.classList.add('disabled');
+                        }
+                    });
+                }
+                
+                // Handle extra skills for certain races
+                if (raceData.extraSkills) {
+                    availableSkillChoices += raceData.extraSkills;
+                }
+                
+                if (raceData.extraSkill) {
+                    availableSkillChoices += raceData.extraSkill;
+                }
+            }
+            
+            updateAllModifiers();
+            updateSelectedSkillsCount();
+            applyAutomaticProficiencies();
+        }
+
+        // Apply class bonuses
+        function applyClassBonuses() {
+            const selectedClass = document.getElementById('characterClass').value;
+
+            
+            if (selectedClass && gameData.classes[selectedClass]) {
+                const classData = gameData.classes[selectedClass];
+                
+                // Set hit die
+                document.getElementById('hitDice').value = `1d${classData.hitDie}`;
+                
+                // Set class features
+                document.getElementById('classFeatures').value = classData.features || '';
+                
+                // Enable skill selection based on class
+                enableClassSkills(classData);
+                classSkillChoices = classData.skillChoices;
+                
+                // Update HP
+                updateHitPoints();
+                
+                // Show/hide spells section
+                if (classData.spellcaster) {
+                    document.getElementById('spellsSection').style.display = 'block';
+                    updateSpellcasting(classData);
+                } else {
+                    document.getElementById('spellsSection').style.display = 'none';
+                }
+                
+                updateSavingThrows();
+            }
+            
+            updateSelectedSkillsCount();
+            applyAutomaticProficiencies();
+        }
+
+        // Enable class skills for selection
+        function enableClassSkills(classData) {
+            // First, disable all skills not from racial bonuses
+            for (const skill of Object.keys(skills)) {
+                const profCircle = document.getElementById(skill + '_prof');
+                if (profCircle && !profCircle.classList.contains('disabled')) {
+                    profCircle.classList.remove('active');
+                }
+            }
+            
+            availableSkillChoices = classData.skillChoices;
+        }
+
+        // Apply background bonuses
+        function applyBackgroundBonuses() {
+            const selectedBackground = document.getElementById('background').value;
+            
+            if (selectedBackground && gameData.backgrounds[selectedBackground]) {
+                const bgData = gameData.backgrounds[selectedBackground];
+                
+                // Apply skill proficiencies
+                if (bgData.skillProficiencies) {
+                    bgData.skillProficiencies.forEach(skill => {
+                        const profCircle = document.getElementById(skill + '_prof');
+                        if (profCircle) {
+                            profCircle.classList.add('active');
+                            profCircle.classList.add('disabled');
+                        }
+                    });
+                }
+                
+                updateSelectedSkillsCount();
+                applyAutomaticProficiencies();
+            }
+        }
+
+        // Toggle skill proficiency
+        function toggleProficiency(skill) {
+            const profCircle = document.getElementById(skill + '_prof');
+            
+            if (profCircle.classList.contains('disabled')) {
+                return; // Can't toggle racial/background skills
+            }
+            
+            const isActive = profCircle.classList.contains('active');
+            const selectedSkills = document.querySelectorAll('.proficiency-circle.active:not(.disabled)').length;
+            
+            if (!isActive && selectedSkills >= availableSkillChoices) {
+                alert(`Você só pode escolher ${availableSkillChoices} perícias da sua classe.`);
+                return;
+            }
+            
+            profCircle.classList.toggle('active');
+            updateSkillModifier(skill);
+            updateSelectedSkillsCount();
+        }
+
+        // Update selected skills count
+        function updateSelectedSkillsCount() {
+            const selectedSkills = document.querySelectorAll('.proficiency-circle.active').length;
+            document.getElementById('selectedSkills').textContent = selectedSkills;
+        }
+
+        // Update ability modifier
+        function updateModifier(ability) {
+            const baseValue = parseInt(document.getElementById(ability).value);
+            const racialBonus = racialBonuses[ability] || 0;
+            const totalValue = baseValue + racialBonus;
+            const modifier = Math.floor((totalValue - 10) / 2);
+            const modifierText = modifier >= 0 ? `+${modifier}` : `${modifier}`;
+            
+            document.getElementById(ability.slice(0, 3) + 'Mod').textContent = `Mod: ${modifierText}`;
+            document.getElementById(ability.slice(0, 3) + 'Circle').textContent = totalValue;
+            
+            updateSkillsForAbility(ability);
+            updateCombatStats();
+            updateSavingThrows();
+            updatePointBuy();
+            updateHitPoints();
+        }
+
+        // Update all modifiers
+        function updateAllModifiers() {
+            ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'].forEach(ability => {
+                updateModifier(ability);
+            });
+            updateAllWeaponBonuses();
+        }
+
+        // Update skills for a specific ability
+        function updateSkillsForAbility(ability) {
+            for (const [skill, skillAbility] of Object.entries(skills)) {
+                if (skillAbility === ability) {
+                    updateSkillModifier(skill);
+                }
+            }
+        }
+
+        // Update skill modifier
+        function updateSkillModifier(skill) {
+            const ability = skills[skill];
+            const baseValue = parseInt(document.getElementById(ability).value);
+            const racialBonus = racialBonuses[ability] || 0;
+            const totalValue = baseValue + racialBonus;
+            const abilityMod = Math.floor((totalValue - 10) / 2);
+            const proficiencyBonus = parseInt(document.getElementById('proficiencyBonus').value || 2);
+            const isProficient = document.getElementById(skill + '_prof').classList.contains('active');
+            
+            const skillMod = abilityMod + (isProficient ? proficiencyBonus : 0);
+            const modifierText = skillMod >= 0 ? `+${skillMod}` : `${skillMod}`;
+            
+            document.getElementById(skill + '_mod').textContent = modifierText;
+        }
+
+        // Update saving throws
+        function updateSavingThrows() {
+            const selectedClass = document.getElementById('characterClass').value;
+            const classData = gameData.classes[selectedClass];
+            const proficiencyBonus = parseInt(document.getElementById('proficiencyBonus').value || 2);
+            
+            ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'].forEach(ability => {
+                const baseValue = parseInt(document.getElementById(ability).value);
+                const racialBonus = racialBonuses[ability] || 0;
+                const totalValue = baseValue + racialBonus;
+                const abilityMod = Math.floor((totalValue - 10) / 2);
+                
+                const isProficient = classData && classData.savingThrows.includes(ability);
+                const saveMod = abilityMod + (isProficient ? proficiencyBonus : 0);
+                const modifierText = saveMod >= 0 ? `+${saveMod}` : `${saveMod}`;
+                
+                const saveElement = document.getElementById(ability + '_save');
+                if (saveElement) {
+                    saveElement.textContent = modifierText;
+                    saveElement.className = isProficient ? 'badge bg-success' : 'badge bg-light text-dark';
+                }
+            });
+        }
+
+        // Update combat stats
+        function updateCombatStats() {
+            const dexValue = parseInt(document.getElementById('dexterity').value);
+            const dexBonus = racialBonuses['dexterity'] || 0;
+            const totalDex = dexValue + dexBonus;
+            const dexMod = Math.floor((totalDex - 10) / 2);
+            
+            // Update initiative
+            const initiativeText = dexMod >= 0 ? `+${dexMod}` : `${dexMod}`;
+            document.getElementById('initiative').textContent = initiativeText;
+            
+            // Update AC (base 10 + dex modifier)
+            document.getElementById('armorClass').textContent = 10 + dexMod;
+        }
+
+        // Update hit points based on class and constitution
+        function updateHitPoints() {
+            const selectedClass = document.getElementById('characterClass').value;
+            const level = parseInt(document.getElementById('level').value || 1);
+            
+            if (selectedClass && gameData.classes[selectedClass]) {
+                const classData = gameData.classes[selectedClass];
+                const conValue = parseInt(document.getElementById('constitution').value);
+                const conBonus = racialBonuses['constitution'] || 0;
+                const totalCon = conValue + conBonus;
+                const conMod = Math.floor((totalCon - 10) / 2);
+                
+                // Calculate HP: max hit die at 1st level + con mod + additional levels
+                const baseHP = classData.hitDie + conMod;
+                const additionalHP = (level - 1) * (Math.floor(classData.hitDie / 2) + 1 + conMod);
+                const totalHP = baseHP + additionalHP;
+                
+                document.getElementById('maxHP').value = totalHP;
+                document.getElementById('currentHP').value = totalHP;
+            }
+        }
+
+        // Update level bonuses
+        function updateLevelBonuses() {
+            const level = parseInt(document.getElementById('level').value || 1);
+            const proficiencyBonus = Math.ceil(level / 4) + 1;
+            
+            document.getElementById('proficiencyBonus').value = proficiencyBonus;
+            
+            updateAllModifiers();
+            updateHitPoints();
+        }
+
+        // Update spellcasting info
+        function updateSpellcasting(classData) {
+            if (classData.spellcastingAbility) {
+                const ability = classData.spellcastingAbility;
+                const abilityName = {
+                    'intelligence': 'Inteligência',
+                    'wisdom': 'Sabedoria',
+                    'charisma': 'Carisma'
+                }[ability];
+                
+                document.getElementById('spellcastingAbility').value = abilityName;
+                
+                // Update spell save DC and attack bonus
+                const baseValue = parseInt(document.getElementById(ability).value);
+                const racialBonus = racialBonuses[ability] || 0;
+                const totalValue = baseValue + racialBonus;
+                const abilityMod = Math.floor((totalValue - 10) / 2);
+                const proficiencyBonus = parseInt(document.getElementById('proficiencyBonus').value || 2);
+                
+                const spellSaveDC = 8 + proficiencyBonus + abilityMod;
+                const spellAttackBonus = proficiencyBonus + abilityMod;
+                
+                document.getElementById('spellSaveDC').value = spellSaveDC;
+                document.getElementById('spellAttackBonus').value = spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellAttackBonus}`;
+            }
+        }
+
+        // Update point buy system
+        function updatePointBuy() {
+            let total = 0;
+            ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'].forEach(ability => {
+                const value = parseInt(document.getElementById(ability).value);
+                total += value;
+            });
+            document.getElementById('pointTotal').textContent = total;
+        }
+
+        // Clear bonus indicators
+        function clearBonusIndicators() {
+            ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(ability => {
+                const bonusSpan = document.getElementById(ability + 'Bonus');
+                if (bonusSpan) {
+                    bonusSpan.textContent = '';
+                }
+            });
+        }
+
+        // Roll stats (4d6 drop lowest)
+        function rollStats() {
+            if (confirm('Isso substituirá os valores atuais dos atributos. Continuar?')) {
+                ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'].forEach(ability => {
+                    const rolls = [];
+                    for (let i = 0; i < 4; i++) {
+                        rolls.push(Math.floor(Math.random() * 6) + 1);
+                    }
+                    rolls.sort((a, b) => b - a);
+                    const total = rolls.slice(0, 3).reduce((a, b) => a + b, 0);
+                    document.getElementById(ability).value = total;
+                });
+                updateAllModifiers();
+            }
+        }
+
+        // Generate starting equipment
+        function generateStartingEquipment() {
+            const selectedClass = document.getElementById('characterClass').value;
+            const selectedBackground = document.getElementById('background').value;
+            
+            let equipment = [];
+            
+            // Class equipment (simplified)
+            if (selectedClass) {
+                const classEquipment = {
+                    'Bárbaro': 'Machado duplo, 2 machadinhas, pacote de explorador, armadura de couro, escudo',
+                    'Bardo': 'Rapieira, pacote de diplomata, armadura de couro, adaga, instrumento musical',
+                    'Bruxo': 'Besta leve, 20 virotes, pacote simples, armadura de couro, 2 adagas, ferramenta simples',
+                    'Clérigo': 'Martelo de guerra, cota de malha, besta leve, 20 virotes, escudo, símbolo sagrado',
+                    'Druida': 'Escudo de couro, cimitarra, armadura de couro, pacote de explorador',
+                    'Feiticeiro': '4 adagas, pacote de explorador, besta leve, 20 virotes',
+                    'Guerreiro': 'Cota de malha, escudo, arma marcial, arma marcial/escudo, besta leve, 20 virotes, pacote de explorador',
+                    'Ladino': 'Rapieira, arco curto, 20 flechas, pacote de assaltante, armadura de couro, 2 adagas, kit de ladrão',
+                    'Mago': 'Cajão ou adaga, pacote de explorador, grimório, pergaminhos',
+                    'Monge': 'Arma simples, pacote de explorador, 10 dardos',
+                    'Paladino': 'Armadura completa, escudo, 5 dardos, pacote de explorador, símbolo sagrado',
+                    'Patrulheiro': 'Cota de malha, escudo, 2 machadinhas, arco longo, 20 flechas, pacote de explorador'
+                };
+                equipment.push(classEquipment[selectedClass] || 'Equipamentos básicos da classe');
+            }
+            
+            // Background equipment
+            if (selectedBackground && gameData.backgrounds[selectedBackground]) {
+                equipment.push(gameData.backgrounds[selectedBackground].equipment);
+            }
+            
+            document.getElementById('equipment').value = equipment.join('\n\n');
+        }
+
+
+        // Base de dados de pesos de equipamentos
+const equipmentWeights = {
+    // Armas
+    'adaga': 1, 'rapieira': 2, 'espada longa': 3, 'machado duplo': 7, 'martelo de guerra': 2,
+    'arco longo': 2, 'besta leve': 5, 'machadinha': 2, 'cimitarra': 3, 'cajão': 4,
+    // Armaduras
+    'armadura de couro': 10, 'cota de malha': 20, 'armadura completa': 65, 'escudo': 6,
+    // Equipamentos
+    'mochila': 5, 'corda': 2, 'kit de ladrão': 1, 'símbolo sagrado': 1, 'grimório': 3,
+    'pergaminho': 0, 'poção': 0.5, 'tocha': 1, 'kit de herbalismo': 3, 'instrumento musical': 2
+};
+
+function calculateCarryingCapacity() {
+    const strValue = parseInt(document.getElementById('strength').value);
+    const strBonus = racialBonuses['strength'] || 0;
+    const totalStr = strValue + strBonus;
+    
+    const carryingCapacity = totalStr * 15; // 15 libras por ponto de Força
+    const pushDragLift = carryingCapacity * 2;
+    
+    return { carryingCapacity, pushDragLift };
+}
+
+function calculateEquipmentWeight() {
+    const equipment = document.getElementById('equipment').value.toLowerCase();
+    let totalWeight = 0;
+    let itemsFound = [];
+    let itemsNotFound = [];
+    
+    // Procurar itens conhecidos no texto de equipamentos
+    for (const [item, weight] of Object.entries(equipmentWeights)) {
+        if (equipment.includes(item)) {
+            totalWeight += weight;
+            itemsFound.push(`${item}: ${weight} lb`);
+        }
+    }
+    
+    // Extrair números seguidos de "lb" ou "libras"
+    const weightMatches = equipment.match(/(\d+(?:\.\d+)?)\s*(lb|libras?)/gi);
+    if (weightMatches) {
+        weightMatches.forEach(match => {
+            const weight = parseFloat(match);
+            totalWeight += weight;
+        });
+    }
+    
+    const capacity = calculateCarryingCapacity();
+    
+    let message = `Peso Total Calculado: ${totalWeight} libras\n`;
+    message += `Capacidade de Carga: ${capacity.carryingCapacity} libras\n`;
+    message += `Empurrar/Arrastar/Levantar: ${capacity.pushDragLift} libras\n\n`;
+    
+    if (itemsFound.length > 0) {
+        message += `Itens identificados:\n${itemsFound.join('\n')}\n\n`;
+    }
+    
+    if (totalWeight > capacity.carryingCapacity) {
+        message += '⚠️ SOBRECARGA! Movimento reduzido!';
+    } else if (totalWeight > capacity.carryingCapacity * 0.8) {
+        message += '⚠️ Próximo do limite de carga!';
+    } else {
+        message += '✅ Carga dentro do limite!';
+    }
+    
+    alert(message);
+}
+
+
+
+
+
+
+        // Save character (same as before but with new fields)
+        function saveCharacter() {
+            const characterData = getCharacterData();
+            
+            if (!characterData.name.trim()) {
+                alert('Por favor, digite um nome para o personagem.');
+                return;
+            }
+
+            const existingIndex = characters.findIndex(c => c.name === characterData.name);
+            
+            if (existingIndex !== -1) {
+                if (confirm('Já existe um personagem com esse nome. Deseja sobrescrever?')) {
+                    characters[existingIndex] = characterData;
+                }
+            } else {
+                characters.push(characterData);
+            }
+
+            localStorage.setItem('dnd_characters', JSON.stringify(characters));
+            currentCharacter = characterData.name;
+            alert('Personagem salvo com sucesso!');
+        }
+
+// Get character data from form
+function getCharacterData() {
+    const data = {
+        name: document.getElementById('characterName').value,
+        class: document.getElementById('characterClass').value,
+        level: parseInt(document.getElementById('level').value),
+        race: document.getElementById('race').value,
+        background: document.getElementById('background').value,
+        abilities: {
+            strength: parseInt(document.getElementById('strength').value),
+            dexterity: parseInt(document.getElementById('dexterity').value),
+            constitution: parseInt(document.getElementById('constitution').value),
+            intelligence: parseInt(document.getElementById('intelligence').value),
+            wisdom: parseInt(document.getElementById('wisdom').value),
+            charisma: parseInt(document.getElementById('charisma').value)
+        },
+        proficiencies: [],
+        combat: {
+            maxHP: parseInt(document.getElementById('maxHP').value),
+            currentHP: parseInt(document.getElementById('currentHP').value),
+            tempHP: parseInt(document.getElementById('tempHP').value || 0),
+            hitDice: document.getElementById('hitDice').value,
+            proficiencyBonus: parseInt(document.getElementById('proficiencyBonus').value),
+            speed: parseInt(document.getElementById('speed').textContent),
+            inspiration: document.getElementById('inspiration').checked
+        },
+        equipment: document.getElementById('equipment').value,
+        weapons: weapons,
+        racialFeatures: document.getElementById('racialFeatures').value,
+        classFeatures: document.getElementById('classFeatures').value,
+        spells: {},
+        deathSaves: {
+            successes: [],
+            failures: []
+        }
+    };
+
+    // Get proficiencies (apenas as não automáticas)
+    for (const skill of Object.keys(skills)) {
+        const profCircle = document.getElementById(skill + '_prof');
+        if (profCircle && profCircle.classList.contains('active') && !profCircle.classList.contains('auto')) {
+            data.proficiencies.push(skill);
+        }
+    }
+
+    // Salvar magias por nível
+    const spellLevels = ['cantrips', 'level1', 'level2', 'level3', 'level4', 'level5', 'level6', 'level7', 'level8', 'level9'];
+    spellLevels.forEach(level => {
+        const spellsTextarea = document.getElementById(level + 'Spells');
+        const slotsUsed = document.getElementById(level + 'Used');
+        if (spellsTextarea) {
+            data.spells[level] = {
+                spells: spellsTextarea.value,
+                used: slotsUsed ? parseInt(slotsUsed.value || 0) : 0
+            };
+        }
+    });
+
+    // Salvar salvaguardas contra morte
+    for (let i = 1; i <= 3; i++) {
+        const successCheck = document.getElementById(`deathSuccess${i}`);
+        const failCheck = document.getElementById(`deathFail${i}`);
+        if (successCheck && successCheck.checked) {
+            data.deathSaves.successes.push(i);
+        }
+        if (failCheck && failCheck.checked) {
+            data.deathSaves.failures.push(i);
+        }
+    }
+
+    return data;
+}
+
+        // Load character
+        function loadCharacter() {
+            if (characters.length === 0) {
+                alert('Nenhum personagem salvo encontrado.');
+                return;
+            }
+
+            const characterList = document.getElementById('characterList');
+            characterList.innerHTML = '';
+
+            characters.forEach((char, index) => {
+                const charDiv = document.createElement('div');
+                charDiv.className = 'd-flex justify-content-between align-items-center p-2 border-bottom';
+                charDiv.innerHTML = `
+                    <div>
+                        <strong>${char.name}</strong><br>
+                        <small class="text-muted">${char.race} ${char.class} - Nível ${char.level}</small>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="loadCharacterData(${index})">
+                        <i class="bi bi-upload"></i> Carregar
+                    </button>
+                `;
+                characterList.appendChild(charDiv);
+            });
+
+            new bootstrap.Modal(document.getElementById('characterModal')).show();
+        }
+
+
+// Load character data into form
+function loadCharacterData(index) {
+    const char = characters[index];
+    
+    document.getElementById('characterName').value = char.name;
+    document.getElementById('characterClass').value = char.class;
+    document.getElementById('level').value = char.level;
+    document.getElementById('race').value = char.race;
+    document.getElementById('background').value = char.background;
+
+    // Load abilities
+    for (const [ability, value] of Object.entries(char.abilities)) {
+        document.getElementById(ability).value = value;
+    }
+
+    // Load combat stats
+    document.getElementById('maxHP').value = char.combat.maxHP;
+    document.getElementById('currentHP').value = char.combat.currentHP;
+    
+    // Novos campos de combate
+    if (document.getElementById('tempHP')) {
+        document.getElementById('tempHP').value = char.combat.tempHP || 0;
+    }
+    if (document.getElementById('inspiration')) {
+        document.getElementById('inspiration').checked = char.combat.inspiration || false;
+    }
+    
+    document.getElementById('hitDice').value = char.combat.hitDice;
+    document.getElementById('proficiencyBonus').value = char.combat.proficiencyBonus;
+    document.getElementById('speed').textContent = char.combat.speed;
+
+    // Load equipment and features
+    document.getElementById('equipment').value = char.equipment;
+    document.getElementById('racialFeatures').value = char.racialFeatures || '';
+    document.getElementById('classFeatures').value = char.classFeatures || '';
+
+    // Clear all proficiencies first
+    for (const skill of Object.keys(skills)) {
+        const profCircle = document.getElementById(skill + '_prof');
+        if (profCircle) {
+            profCircle.classList.remove('active');
+            profCircle.classList.remove('disabled');
+            profCircle.classList.remove('auto');
+            profCircle.style.backgroundColor = '';
+            profCircle.title = '';
+        }
+    }
+
+    // Apply racial and class bonuses first (for automatic proficiencies)
+    applyRacialBonuses();
+    applyClassBonuses();
+    applyBackgroundBonuses();
+
+    // Load manual proficiencies
+    if (char.proficiencies) {
+        char.proficiencies.forEach(skill => {
+            const profCircle = document.getElementById(skill + '_prof');
+            if (profCircle && !profCircle.classList.contains('auto')) {
+                profCircle.classList.add('active');
+            }
+        });
+    }
+
+    // Load spells by level
+    if (char.spells) {
+        const spellLevels = ['cantrips', 'level1', 'level2', 'level3', 'level4', 'level5', 'level6', 'level7', 'level8', 'level9'];
+        spellLevels.forEach(level => {
+            const spellsTextarea = document.getElementById(level + 'Spells');
+            const slotsUsed = document.getElementById(level + 'Used');
+            
+            if (spellsTextarea && char.spells[level]) {
+                spellsTextarea.value = char.spells[level].spells || '';
+            }
+            if (slotsUsed && char.spells[level]) {
+                slotsUsed.value = char.spells[level].used || 0;
+                updateSlotUsage(level);
+            }
+        });
+    } else {
+        // Compatibilidade com personagens antigos
+        const oldSpells = char.spells || '';
+        if (typeof oldSpells === 'string' && document.getElementById('cantripSpells')) {
+            document.getElementById('cantripSpells').value = oldSpells;
+        }
+    }
+
+    // Load death saves
+    if (char.deathSaves) {
+        // Clear all death saves first
+        for (let i = 1; i <= 3; i++) {
+            const successCheck = document.getElementById(`deathSuccess${i}`);
+            const failCheck = document.getElementById(`deathFail${i}`);
+            if (successCheck) successCheck.checked = false;
+            if (failCheck) failCheck.checked = false;
+        }
+        
+        // Set saved death saves
+        char.deathSaves.successes.forEach(i => {
+            const successCheck = document.getElementById(`deathSuccess${i}`);
+            if (successCheck) successCheck.checked = true;
+        });
+        
+        char.deathSaves.failures.forEach(i => {
+            const failCheck = document.getElementById(`deathFail${i}`);
+            if (failCheck) failCheck.checked = true;
+        });
+    }
+    
+// Load weapons
+    weapons = char.weapons || [];
+    renderWeapons();
+
+    updateAllModifiers();
+    currentCharacter = char.name;
+    
+    bootstrap.Modal.getInstance(document.getElementById('characterModal')).hide();
+    alert('Personagem carregado com sucesso!');
+}
+
+        // New character
+        function newCharacter() {
+            if (confirm('Isso criará uma nova ficha em branco. Tem certeza?')) {
+                document.getElementById('characterName').value = '';
+                document.getElementById('characterClass').value = '';
+                document.getElementById('level').value = '1';
+                document.getElementById('race').value = '';
+                document.getElementById('background').value = '';
+
+                // Reset abilities to default values
+                ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'].forEach(ability => {
+                    document.getElementById(ability).value = '10';
+                });
+
+                // Clear all skill proficiencies
+                for (const skill of Object.keys(skills)) {
+                    const profCircle = document.getElementById(skill + '_prof');
+                    if (profCircle) {
+                        profCircle.classList.remove('active');
+                        profCircle.classList.remove('disabled');
+                    }
+                }
+
+                // Reset combat stats
+                document.getElementById('maxHP').value = '8';
+                document.getElementById('currentHP').value = '8';
+                document.getElementById('hitDice').value = '1d8';
+                document.getElementById('proficiencyBonus').value = '2';
+                document.getElementById('speed').textContent = '30';
+
+                // Clear text areas
+                document.getElementById('equipment').value = '';
+                document.getElementById('racialFeatures').value = '';
+                document.getElementById('classFeatures').value = '';
+                document.getElementById('spells').value = '';
+
+                // Hide spells section
+                document.getElementById('spellsSection').style.display = 'none';
+
+                // Reset global variables
+                racialBonuses = {};
+                availableSkillChoices = 0;
+                classSkillChoices = 0;
+                currentCharacter = null;
+
+                // Clear bonus indicators
+                clearBonusIndicators();
+
+
+                // Clear weapons
+                weapons = [];
+                renderWeapons();
+
+
+                // Update everything
+                updateAllModifiers();
+                updateCombatStats();
+                updateSelectedSkillsCount();
+                updatePointBuy();
+
+                alert('Nova ficha criada com sucesso!');
+            }
+        }
+
+        // Delete character
+        function deleteCharacter() {
+            if (characters.length === 0) {
+                alert('Nenhum personagem salvo encontrado.');
+                return;
+            }
+
+            const characterList = document.getElementById('characterList');
+            characterList.innerHTML = '';
+
+            characters.forEach((char, index) => {
+                const charDiv = document.createElement('div');
+                charDiv.className = 'd-flex justify-content-between align-items-center p-2 border-bottom';
+                charDiv.innerHTML = `
+                    <div>
+                        <strong>${char.name}</strong><br>
+                        <small class="text-muted">${char.race} ${char.class} - Nível ${char.level}</small>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteCharacterData(${index})">
+                        <i class="bi bi-trash"></i> Excluir
+                    </button>
+                `;
+                characterList.appendChild(charDiv);
+            });
+
+            new bootstrap.Modal(document.getElementById('characterModal')).show();
+        }
+
+        // Delete character data
+        function deleteCharacterData(index) {
+            const char = characters[index];
+            if (confirm(`Tem certeza que deseja excluir o personagem "${char.name}"?`)) {
+                characters.splice(index, 1);
+                localStorage.setItem('dnd_characters', JSON.stringify(characters));
+                
+                if (currentCharacter === char.name) {
+                    currentCharacter = null;
+                }
+                
+                deleteCharacter(); // Refresh the modal
+                alert('Personagem excluído com sucesso!');
+            }
+        }
+
+        // Export character to JSON
+        function exportCharacter() {
+            const characterData = getCharacterData();
+            if (!characterData.name.trim()) {
+                alert('Por favor, digite um nome para o personagem antes de exportar.');
+                return;
+            }
+
+            const dataStr = JSON.stringify(characterData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${characterData.name.replace(/\s+/g, '_')}_dnd_character.json`;
+            link.click();
+            
+            URL.revokeObjectURL(url);
+        }
+
+        // Import character from JSON
+        function importCharacter() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            const characterData = JSON.parse(e.target.result);
+                            loadCharacterFromData(characterData);
+                            alert('Personagem importado com sucesso!');
+                        } catch (error) {
+                            alert('Erro ao importar personagem. Verifique se o arquivo é válido.');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+// Load character from imported data
+function loadCharacterFromData(char) {
+    document.getElementById('characterName').value = char.name || '';
+    document.getElementById('characterClass').value = char.class || '';
+    document.getElementById('level').value = char.level || 1;
+    document.getElementById('race').value = char.race || '';
+    document.getElementById('background').value = char.background || '';
+
+    // Load abilities
+    if (char.abilities) {
+        for (const [ability, value] of Object.entries(char.abilities)) {
+            const element = document.getElementById(ability);
+            if (element) element.value = value;
+        }
+    }
+
+    // Load combat stats
+    if (char.combat) {
+        document.getElementById('maxHP').value = char.combat.maxHP || 8;
+        document.getElementById('currentHP').value = char.combat.currentHP || 8;
+        
+        // Novos campos
+        if (document.getElementById('tempHP')) {
+            document.getElementById('tempHP').value = char.combat.tempHP || 0;
+        }
+        if (document.getElementById('inspiration')) {
+            document.getElementById('inspiration').checked = char.combat.inspiration || false;
+        }
+        
+        document.getElementById('hitDice').value = char.combat.hitDice || '1d8';
+        document.getElementById('proficiencyBonus').value = char.combat.proficiencyBonus || 2;
+        document.getElementById('speed').textContent = char.combat.speed || 30;
+    }
+
+    // Load equipment and features
+    document.getElementById('equipment').value = char.equipment || '';
+    document.getElementById('racialFeatures').value = char.racialFeatures || '';
+    document.getElementById('classFeatures').value = char.classFeatures || '';
+
+    // Clear all proficiencies first
+    for (const skill of Object.keys(skills)) {
+        const profCircle = document.getElementById(skill + '_prof');
+        if (profCircle) {
+            profCircle.classList.remove('active');
+            profCircle.classList.remove('disabled');
+            profCircle.classList.remove('auto');
+            profCircle.style.backgroundColor = '';
+            profCircle.title = '';
+        }
+    }
+
+    // Apply bonuses first
+    applyRacialBonuses();
+    applyClassBonuses();
+    applyBackgroundBonuses();
+
+    // Load manual proficiencies
+    if (char.proficiencies) {
+        char.proficiencies.forEach(skill => {
+            const profCircle = document.getElementById(skill + '_prof');
+            if (profCircle && !profCircle.classList.contains('auto')) {
+                profCircle.classList.add('active');
+            }
+        });
+    }
+
+    // Load spells
+    if (char.spells && typeof char.spells === 'object') {
+        const spellLevels = ['cantrips', 'level1', 'level2', 'level3', 'level4', 'level5', 'level6', 'level7', 'level8', 'level9'];
+        spellLevels.forEach(level => {
+            const spellsTextarea = document.getElementById(level + 'Spells');
+            const slotsUsed = document.getElementById(level + 'Used');
+            
+            if (spellsTextarea && char.spells[level]) {
+                spellsTextarea.value = char.spells[level].spells || '';
+            }
+            if (slotsUsed && char.spells[level]) {
+                slotsUsed.value = char.spells[level].used || 0;
+                updateSlotUsage(level);
+            }
+        });
+    }
+
+    // Load death saves
+    if (char.deathSaves) {
+        char.deathSaves.successes.forEach(i => {
+            const successCheck = document.getElementById(`deathSuccess${i}`);
+            if (successCheck) successCheck.checked = true;
+        });
+        
+        char.deathSaves.failures.forEach(i => {
+            const failCheck = document.getElementById(`deathFail${i}`);
+            if (failCheck) failCheck.checked = true;
+        });
+    }
+
+    updateAllModifiers();
+}
+
+        // Roll dice function
+        function rollDice(sides, count = 1, modifier = 0) {
+            let total = modifier;
+            let rolls = [];
+            
+            for (let i = 0; i < count; i++) {
+                const roll = Math.floor(Math.random() * sides) + 1;
+                rolls.push(roll);
+                total += roll;
+            }
+            
+            return { total, rolls, modifier };
+        }
+
+// Roll ability check
+        function rollAbilityCheck(ability) {
+            const baseValue = parseInt(document.getElementById(ability).value);
+            const racialBonus = racialBonuses[ability] || 0;
+            const totalValue = baseValue + racialBonus;
+            const modifier = Math.floor((totalValue - 10) / 2);
+            
+            const result = rollDice(20, 1, modifier);
+            
+            const abilityNames = {
+                'strength': 'Força',
+                'dexterity': 'Destreza',
+                'constitution': 'Constituição',
+                'intelligence': 'Inteligência',
+                'wisdom': 'Sabedoria',
+                'charisma': 'Carisma'
+            };
+            
+            let message = `🎲 Teste de ${abilityNames[ability]}: ${result.rolls[0]}`;
+            if (modifier !== 0) {
+                message += ` + ${modifier}`;
+            }
+            message += ` = ${result.total}`;
+            
+            // Adicionar informações sobre sucessos/falhas críticas
+            if (result.rolls[0] === 20) {
+                message += ' (SUCESSO CRÍTICO!)';
+            } else if (result.rolls[0] === 1) {
+                message += ' (FALHA CRÍTICA!)';
+            }
+            
+            alert(message);
+        }
+
+        // Roll skill check
+        function rollSkillCheck(skill) {
+            const ability = skills[skill];
+            const baseValue = parseInt(document.getElementById(ability).value);
+            const racialBonus = racialBonuses[ability] || 0;
+            const totalValue = baseValue + racialBonus;
+            const abilityMod = Math.floor((totalValue - 10) / 2);
+            const proficiencyBonus = parseInt(document.getElementById('proficiencyBonus').value || 2);
+            const isProficient = document.getElementById(skill + '_prof').classList.contains('active');
+            
+            const modifier = abilityMod + (isProficient ? proficiencyBonus : 0);
+            const result = rollDice(20, 1, modifier);
+            
+            alert(`Teste de ${skill}: ${result.rolls[0]} + ${modifier} = ${result.total}`);
+        }
+
+        // Roll initiative
+        function rollInitiative() {
+            const dexValue = parseInt(document.getElementById('dexterity').value);
+            const dexBonus = racialBonuses['dexterity'] || 0;
+            const totalDex = dexValue + dexBonus;
+            const dexMod = Math.floor((totalDex - 10) / 2);
+            
+            const result = rollDice(20, 1, dexMod);
+            alert(`Iniciativa: ${result.rolls[0]} + ${dexMod} = ${result.total}`);
+        }
+
+        // Enhanced applyClassBonuses with spell slots
+        function applyClassBonuses() {
+            const selectedClass = document.getElementById('characterClass').value;
+            
+            if (selectedClass && gameData.classes[selectedClass]) {
+                const classData = gameData.classes[selectedClass];
+                
+                // Set hit die
+                document.getElementById('hitDice').value = `1d${classData.hitDie}`;
+                
+                // Set class features
+                document.getElementById('classFeatures').value = classData.features || '';
+                
+                // Enable skill selection based on class
+                enableClassSkills(classData);
+                classSkillChoices = classData.skillChoices;
+                
+                // Update HP
+                updateHitPoints();
+                
+                // Show/hide spells section
+                if (classData.spellcaster) {
+                    document.getElementById('spellsSection').style.display = 'block';
+                    updateSpellcasting(classData);
+                    updateSpellSlots();
+                } else {
+                    document.getElementById('spellsSection').style.display = 'none';
+                }
+                
+                updateSavingThrows();
+            }
+            
+            updateSelectedSkillsCount();
+        }
+
+        // Calculate and update spell slots
+        function updateSpellSlots() {
+            const selectedClass = document.getElementById('characterClass').value;
+            const level = parseInt(document.getElementById('level').value || 1);
+            
+            if (!selectedClass || !gameData.classes[selectedClass] || !gameData.classes[selectedClass].spellcaster) {
+                return;
+            }
+
+            const spellsSection = document.getElementById('spellsSection');
+            let existingSlots = spellsSection.querySelector('.spell-slots');
+            if (existingSlots) {
+                existingSlots.remove();
+            }
+
+            // Simplified spell slot calculation for full casters
+            const spellSlots = {};
+            
+            if (level >= 1) spellSlots['1st'] = level >= 3 ? 4 : level >= 2 ? 3 : 2;
+            if (level >= 3) spellSlots['2nd'] = level >= 4 ? 3 : 2;
+            if (level >= 5) spellSlots['3rd'] = level >= 6 ? 3 : 2;
+            if (level >= 7) spellSlots['4th'] = level >= 8 ? 3 : 1;
+            if (level >= 9) spellSlots['5th'] = level >= 10 ? 2 : 1;
+            if (level >= 11) spellSlots['6th'] = 1;
+            if (level >= 13) spellSlots['7th'] = 1;
+            if (level >= 15) spellSlots['8th'] = 1;
+            if (level >= 17) spellSlots['9th'] = 1;
+
+            if (Object.keys(spellSlots).length > 0) {
+                const slotsDiv = document.createElement('div');
+                slotsDiv.className = 'spell-slots mt-3';
+                slotsDiv.innerHTML = '<h6>Espaços de Magia:</h6>';
+                
+                const slotsContainer = document.createElement('div');
+                slotsContainer.className = 'row';
+                
+                for (const [level, slots] of Object.entries(spellSlots)) {
+                    const slotDiv = document.createElement('div');
+                    slotDiv.className = 'col-auto mb-2';
+                    slotDiv.innerHTML = `
+                        <small>${level} nível:</small><br>
+                        <input type="number" class="form-control form-control-sm" 
+                               style="width: 60px;" min="0" max="${slots}" value="${slots}"
+                               title="Espaços restantes de ${level} nível">
+                    `;
+                    slotsContainer.appendChild(slotDiv);
+                }
+                
+                slotsDiv.appendChild(slotsContainer);
+                spellsSection.querySelector('.card-body').appendChild(slotsDiv);
+            }
+
+
+createSpellTabs();
+
+// Atualizar os valores dos slots nas abas
+for (const [level, slots] of Object.entries(spellSlots)) {
+    const levelNum = level.replace('st', '').replace('nd', '').replace('rd', '').replace('th', '');
+    const slotInput = document.getElementById(`level${levelNum}Slots`);
+    if (slotInput) {
+        slotInput.value = slots;
+        updateSlotUsage(`level${levelNum}`);
+    }
+}
+
+        }
+
+
+        // Sistema de dano e cura
+function takeDamage() {
+    const damage = prompt('Quantidade de dano:');
+    if (damage && !isNaN(damage)) {
+        const damageAmount = parseInt(damage);
+        let tempHP = parseInt(document.getElementById('tempHP').value || 0);
+        let currentHP = parseInt(document.getElementById('currentHP').value);
+        
+        if (tempHP > 0) {
+            const tempDamage = Math.min(damageAmount, tempHP);
+            tempHP -= tempDamage;
+            const remainingDamage = damageAmount - tempDamage;
+            currentHP = Math.max(0, currentHP - remainingDamage);
+            
+            document.getElementById('tempHP').value = tempHP;
+            alert(`${tempDamage} absorvido por PV temporários, ${remainingDamage} de dano real.`);
+        } else {
+            currentHP = Math.max(0, currentHP - damageAmount);
+            alert(`${damageAmount} pontos de dano aplicados.`);
+        }
+        
+        document.getElementById('currentHP').value = currentHP;
+        
+        if (currentHP === 0) {
+            alert('⚠️ Personagem inconsciente! Comece as salvaguardas contra morte!');
+        }
+    }
+}
+
+function heal() {
+    const healing = prompt('Quantidade de cura:');
+    if (healing && !isNaN(healing)) {
+        const healAmount = parseInt(healing);
+        const currentHP = parseInt(document.getElementById('currentHP').value);
+        const maxHP = parseInt(document.getElementById('maxHP').value);
+        const newHP = Math.min(maxHP, currentHP + healAmount);
+        
+        document.getElementById('currentHP').value = newHP;
+        alert(`${newHP - currentHP} pontos de vida restaurados.`);
+    }
+}
+
+
+// Sistema avançado de magias
+function createSpellTabs() {
+    const spellLevels = ['Truques', '1º', '2º', '3º', '4º', '5º', '6º', '7º', '8º', '9º'];
+    const tabsContainer = document.getElementById('spellLevelTabs');
+    
+    let tabsHTML = '<ul class="nav nav-tabs" id="spellTabs" role="tablist">';
+    let contentHTML = '<div class="tab-content" id="spellTabContent">';
+    
+    spellLevels.forEach((level, index) => {
+        const isActive = index === 0 ? 'active' : '';
+        const levelKey = level === 'Truques' ? 'cantrips' : `level${index}`;
+        
+        tabsHTML += `
+            <li class="nav-item" role="presentation">
+                <button class="nav-link ${isActive}" id="${levelKey}-tab" data-bs-toggle="tab" 
+                        data-bs-target="#${levelKey}" type="button" role="tab">
+                    ${level}
+                </button>
+            </li>
+        `;
+        
+        contentHTML += `
+            <div class="tab-pane fade ${isActive ? 'show active' : ''}" id="${levelKey}" role="tabpanel">
+                <div class="mt-3">
+                    ${index > 0 ? `
+                        <div class="row mb-2">
+                            <div class="col-6">
+                                <small>Slots Disponíveis:</small>
+                                <input type="number" class="form-control form-control-sm" 
+                                       id="${levelKey}Slots" min="0" readonly>
+                            </div>
+                            <div class="col-6">
+                                <small>Slots Usados:</small>
+                                <input type="number" class="form-control form-control-sm" 
+                                       id="${levelKey}Used" min="0" value="0" 
+                                       onchange="updateSlotUsage('${levelKey}')">
+                            </div>
+                        </div>
+                    ` : ''}
+                    <textarea class="form-control" id="${levelKey}Spells" rows="6" 
+                              placeholder="Liste as magias de ${level} nível aqui..."></textarea>
+                </div>
+            </div>
+        `;
+    });
+    
+    tabsHTML += '</ul>';
+    contentHTML += '</div>';
+    
+    tabsContainer.innerHTML = tabsHTML + contentHTML;
+}
+
+function updateSlotUsage(levelKey) {
+    const totalSlots = parseInt(document.getElementById(levelKey + 'Slots').value || 0);
+    const usedSlots = parseInt(document.getElementById(levelKey + 'Used').value || 0);
+    const remaining = totalSlots - usedSlots;
+    
+    const tab = document.getElementById(levelKey + '-tab');
+    if (remaining <= 0 && totalSlots > 0) {
+        tab.style.color = '#dc3545';
+        tab.title = 'Sem slots disponíveis';
+    } else {
+        tab.style.color = '';
+        tab.title = `${remaining}/${totalSlots} slots disponíveis`;
+    }
+}
+
+function resetSpellSlots() {
+    if (confirm('Restaurar todos os slots de magia?')) {
+        for (let i = 1; i <= 9; i++) {
+            const usedInput = document.getElementById(`level${i}Used`);
+            if (usedInput) {
+                usedInput.value = 0;
+                updateSlotUsage(`level${i}`);
+            }
+        }
+        alert('Todos os slots de magia foram restaurados!');
+    }
+}
+
+// Função para migrar personagens antigos
+function migrateOldCharacters() {
+    let needsUpdate = false;
+    
+    characters.forEach(char => {
+        // Migrar sistema de combate
+        if (!char.combat.tempHP) {
+            char.combat.tempHP = 0;
+            char.combat.inspiration = false;
+            needsUpdate = true;
+        }
+        
+        // Migrar sistema de magias
+        if (typeof char.spells === 'string') {
+            const oldSpells = char.spells;
+            char.spells = {
+                cantrips: { spells: oldSpells, used: 0 }
+            };
+            needsUpdate = true;
+        }
+        
+        // Adicionar salvaguardas contra morte
+        if (!char.deathSaves) {
+            char.deathSaves = { successes: [], failures: [] };
+            needsUpdate = true;
+        }
+        
+        // Adicionar sistema de armas
+        if (!char.weapons) {
+            char.weapons = [];
+            needsUpdate = true;
+        }
+    });
+    
+    if (needsUpdate) {
+        localStorage.setItem('dnd_characters', JSON.stringify(characters));
+    }
+}
+
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+</html>
