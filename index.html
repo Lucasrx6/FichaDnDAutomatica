@@ -294,6 +294,601 @@
 
 
 
+
+
+
+
+
+
+        @media (max-width: 768px) {
+    .container-fluid {
+        padding: 0.5rem !important;
+    }
+    
+    /* Header responsivo */
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    
+    /* Botões do header em grid */
+    .d-flex.justify-content-between > div {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+        width: 100%;
+    }
+    
+    .d-flex.justify-content-between > div .btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.25rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    /* Informações básicas do personagem */
+    .row.mb-4 .col-md-3,
+    .row.mb-4 .col-md-2 {
+        margin-bottom: 1rem;
+    }
+    
+    /* Layout principal em coluna única */
+    .row > .col-md-3,
+    .row > .col-md-4,
+    .row > .col-md-5,
+    .row > .col-md-6 {
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Cards mais compactos */
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .card-header {
+        padding: 0.75rem;
+    }
+    
+    .card-body {
+        padding: 0.75rem;
+    }
+    
+    /* Círculos de atributos menores */
+    .stat-circle {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+    
+    /* Texto dos atributos menor */
+    .form-label.small {
+        font-size: 0.75rem;
+    }
+    
+    .text-muted {
+        font-size: 0.7rem;
+    }
+    
+    /* Perícias mais compactas */
+    .skill-item {
+        padding: 8px 0;
+        font-size: 0.9rem;
+    }
+    
+    .proficiency-circle {
+        width: 18px;
+        height: 18px;
+        margin-right: 8px;
+    }
+    
+    .badge {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.4rem;
+    }
+    
+    /* Estatísticas de combate */
+    .combat-stat {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .combat-stat .h4 {
+        font-size: 1.2rem;
+    }
+    
+    .combat-stat small {
+        font-size: 0.7rem;
+    }
+    
+    /* Botões de ação menores */
+    .btn-sm {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .btn-group {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+    
+    .btn-group .btn {
+        margin-bottom: 0.25rem;
+        border-radius: 0.25rem !important;
+        font-size: 0.75rem;
+    }
+    
+    /* Rolagens rápidas */
+    .d-flex.flex-wrap.gap-2 {
+        gap: 0.25rem !important;
+    }
+    
+    .d-flex.flex-wrap.gap-2 .btn {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.4rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    /* Sistema de armas responsivo */
+    .weapon-item {
+        padding: 8px;
+        margin-bottom: 8px;
+    }
+    
+    .weapon-controls {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .weapon-controls > * {
+        width: 100% !important;
+        min-width: auto !important;
+    }
+    
+    .weapon-controls .form-select,
+    .weapon-controls .form-control {
+        font-size: 0.85rem;
+    }
+    
+    /* Grid de controles de arma */
+    .weapon-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        align-items: center;
+    }
+    
+    .weapon-controls select:first-child {
+        grid-column: span 2;
+    }
+    
+    .weapon-controls .badge {
+        grid-column: span 2;
+        text-align: center;
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    .weapon-roll-btn {
+        width: 100%;
+        font-size: 0.8rem;
+        padding: 0.4rem;
+    }
+    
+    /* Equipamentos responsivos */
+    textarea.form-control {
+        min-height: 120px;
+        font-size: 0.85rem;
+    }
+    
+    /* Sistema de magias mobile */
+    .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .nav-tabs .nav-link {
+        white-space: nowrap;
+        font-size: 0.8rem;
+        padding: 0.5rem 0.75rem;
+    }
+    
+    .spell-slots .row {
+        justify-content: center;
+    }
+    
+    .spell-slots .col-auto {
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+    
+    .input-group {
+        width: 70px !important;
+        justify-content: center;
+    }
+    
+    /* Modal responsivo */
+    .modal-dialog {
+        margin: 0.5rem;
+        max-width: calc(100% - 1rem);
+    }
+    
+    .modal-body {
+        padding: 1rem 0.75rem;
+    }
+    
+    /* Salvaguardas contra morte */
+    #deathSavesSection .row {
+        text-align: center;
+    }
+    
+    #deathSavesSection .d-flex {
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    #deathSavesSection .btn {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.6rem;
+        margin: 0.25rem;
+    }
+    
+    /* Formulários mais compactos */
+    .form-control,
+    .form-select {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+    
+    .form-control-sm {
+        font-size: 0.8rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    /* Melhor uso do espaço vertical */
+    .mb-4 {
+        margin-bottom: 1rem !important;
+    }
+    
+    .mb-3 {
+        margin-bottom: 0.75rem !important;
+    }
+    
+    .mt-3 {
+        margin-top: 0.75rem !important;
+    }
+    
+    /* Ajuste do cabeçalho de equipamentos */
+    .card-header .d-flex.justify-content-between {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .card-header .btn-group {
+        align-self: stretch;
+    }
+    
+    .card-header .btn-group .btn {
+        flex: 1;
+        font-size: 0.7rem;
+        padding: 0.4rem 0.2rem;
+    }
+}
+
+/* Ajustes para telas muito pequenas */
+@media (max-width: 480px) {
+    .container-fluid {
+        padding: 0.25rem !important;
+    }
+    
+    h1 {
+        font-size: 1.25rem;
+    }
+    
+    .btn {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.5rem;
+    }
+    
+    .card {
+        margin-bottom: 0.75rem;
+    }
+    
+    .card-header,
+    .card-body {
+        padding: 0.5rem;
+    }
+    
+    /* Grid de atributos em 3 colunas */
+    .row.text-center > .col-6 {
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+    
+    .stat-circle {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+    
+    .form-control-sm {
+        font-size: 0.75rem;
+    }
+    
+    /* Salvaguardas mais compactas */
+    #savingThrows {
+        gap: 0.25rem !important;
+    }
+    
+    #savingThrows > div {
+        font-size: 0.7rem;
+    }
+    
+    #savingThrows .badge {
+        font-size: 0.6rem;
+        padding: 0.2rem 0.3rem;
+    }
+    
+    /* Armas ainda mais compactas */
+    .weapon-controls {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+    
+    .weapon-controls select:first-child {
+        grid-column: span 1;
+    }
+    
+    .equipped-indicator {
+        width: 16px;
+        height: 16px;
+    }
+    
+    /* Tabs de magia */
+    .nav-tabs .nav-link {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.5rem;
+    }
+    
+    /* Modal em tela cheia */
+    .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        height: 100vh;
+    }
+    
+    .modal-content {
+        height: 100vh;
+        border-radius: 0;
+    }
+    
+    .modal-body {
+        overflow-y: auto;
+        padding: 0.5rem;
+    }
+}
+
+/* Orientação paisagem para smartphones */
+@media (max-width: 768px) and (orientation: landscape) {
+    .container-fluid {
+        padding: 0.25rem !important;
+    }
+    
+    /* Header ainda mais compacto */
+    .d-flex.justify-content-between > div {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .d-flex.justify-content-between > div .btn {
+        font-size: 0.7rem;
+        padding: 0.35rem 0.15rem;
+    }
+    
+    /* Duas colunas para melhor aproveitamento */
+    .row > .col-md-3:first-child,
+    .row > .col-md-4:first-child {
+        width: 48%;
+        margin-right: 2%;
+        float: left;
+    }
+    
+    .row > .col-md-5:last-child {
+        width: 48%;
+        float: right;
+    }
+    
+    /* Combate em linha */
+    .combat-stat {
+        display: inline-block;
+        width: 30%;
+        margin: 1%;
+        vertical-align: top;
+    }
+}
+
+/* Melhorias gerais de UX mobile */
+@media (max-width: 768px) {
+    /* Botões mais fáceis de tocar */
+    .btn, .proficiency-circle, .equipped-indicator, .stat-circle {
+        min-height: 44px;
+        touch-action: manipulation;
+    }
+    
+    .btn-sm {
+        min-height: 38px;
+    }
+    
+    /* Melhor contraste para modo escuro em mobile */
+    .dark-mode .card {
+        border-width: 2px;
+    }
+    
+    .dark-mode .form-control,
+    .dark-mode .form-select {
+        border-width: 2px;
+    }
+    
+    /* Scroll suave */
+    * {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Evitar zoom no focus de inputs */
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+    
+    /* Sticky header em mobile */
+    .container-fluid > .row:first-child {
+        position: sticky;
+        top: 0;
+        background: inherit;
+        z-index: 100;
+        padding: 0.5rem 0;
+        margin: 0 -0.5rem 1rem;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .dark-mode .container-fluid > .row:first-child {
+        border-bottom-color: #404040;
+    }
+    
+    /* Cards com bordas arredondadas mais pronunciadas */
+    .card {
+        border-radius: 1rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .dark-mode .card {
+        box-shadow: 0 2px 8px rgba(255,255,255,0.1);
+    }
+    
+    /* Separadores visuais */
+    .card + .card {
+        margin-top: 1.5rem;
+    }
+    
+    /* Indicador de rolagem para tabs */
+    .nav-tabs {
+        position: relative;
+    }
+    
+    .nav-tabs::after {
+        content: "→";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(to right, transparent, #fff 50%);
+        padding-left: 1rem;
+        color: #6c757d;
+        pointer-events: none;
+    }
+    
+    .dark-mode .nav-tabs::after {
+        background: linear-gradient(to right, transparent, #2d2d2d 50%);
+        color: #b0b0b0;
+    }
+    
+    /* Feedback tátil para interações */
+    .btn:active,
+    .proficiency-circle:active,
+    .equipped-indicator:active {
+        transform: scale(0.95);
+        transition: transform 0.1s;
+    }
+    
+    /* Melhor espaçamento para leitura */
+    .skill-item,
+    .weapon-item {
+        line-height: 1.4;
+    }
+    
+    /* Campos de texto mais legíveis */
+    .form-control::placeholder,
+    .form-select option {
+        color: #6c757d;
+    }
+    
+    .dark-mode .form-control::placeholder,
+    .dark-mode .form-select option {
+        color: #b0b0b0;
+    }
+    
+    /* Alertas mobile-friendly */
+    .alert {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+        margin: 0.5rem 0;
+        border-radius: 0.5rem;
+    }
+    
+    /* Melhor visual para badges */
+    .badge {
+        border-radius: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+    }
+    
+    /* Inputs numéricos com melhor UX */
+    input[type="number"] {
+        -moz-appearance: textfield;
+        text-align: center;
+    }
+    
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    
+    /* Loading states para melhor feedback */
+    .btn:disabled {
+        opacity: 0.6;
+        transform: none !important;
+    }
+    
+    /* Melhor acessibilidade */
+    .btn:focus,
+    .form-control:focus,
+    .form-select:focus {
+        outline: 2px solid #0d6efd;
+        outline-offset: 2px;
+    }
+    
+    /* Otimização para performance */
+    .stat-circle,
+    .proficiency-circle,
+    .equipped-indicator {
+        will-change: transform;
+    }
+    
+    /* Evitar quebra de layout */
+    .text-nowrap-mobile {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+
+
+
+
+
+
     </style>
 </head>
 <body>
@@ -1080,6 +1675,38 @@
             'Besta Pesada': { damage: '1d10', type: 'perfurante', properties: 'Munição (30/120), Pesada, Carregamento, Duas Mãos', category: 'martial' },
             'Besta de Mão': { damage: '1d6', type: 'perfurante', properties: 'Munição (9/36), Leve, Carregamento', category: 'martial' }
         };
+
+
+        const armorData = {
+    // Armaduras Leves
+    'Armadura Acolchoada': { ac: 11, maxDex: null, minStr: 0, stealth: 'desvantagem', type: 'leve', weight: 8 },
+    'Armadura de Couro': { ac: 11, maxDex: null, minStr: 0, stealth: null, type: 'leve', weight: 10 },
+    'Armadura de Couro Batido': { ac: 12, maxDex: null, minStr: 0, stealth: null, type: 'leve', weight: 13 },
+    
+    // Armaduras Médias
+    'Gibão de Peles': { ac: 12, maxDex: 2, minStr: 0, stealth: null, type: 'media', weight: 12 },
+    'Camisa de Cota': { ac: 13, maxDex: 2, minStr: 0, stealth: null, type: 'media', weight: 20 },
+    'Armadura de Escamas': { ac: 14, maxDex: 2, minStr: 0, stealth: 'desvantagem', type: 'media', weight: 45 },
+    'Brunea': { ac: 14, maxDex: 2, minStr: 0, stealth: null, type: 'media', weight: 20 },
+    'Cota de Malha': { ac: 15, maxDex: 2, minStr: 0, stealth: 'desvantagem', type: 'media', weight: 40 },
+    
+    // Armaduras Pesadas
+    'Armadura de Anéis': { ac: 14, maxDex: null, minStr: 0, stealth: 'desvantagem', type: 'pesada', weight: 40 },
+    'Cota de Malha': { ac: 16, maxDex: null, minStr: 13, stealth: 'desvantagem', type: 'pesada', weight: 55 },
+    'Armadura de Talas': { ac: 17, maxDex: null, minStr: 15, stealth: 'desvantagem', type: 'pesada', weight: 60 },
+    'Armadura de Placas': { ac: 18, maxDex: null, minStr: 15, stealth: 'desvantagem', type: 'pesada', weight: 65 }
+};
+
+const shieldData = {
+    'Escudo': { acBonus: 2, weight: 6, minStr: 0 }
+};
+
+let currentArmor = null;
+let currentShield = null;
+
+
+
+
 
         function addWeapon() {
             const weaponId = 'weapon_' + Date.now();
@@ -1896,19 +2523,19 @@ function applyAutomaticProficiencies() {
         }
 
         // Update combat stats
-        function updateCombatStats() {
-            const dexValue = parseInt(document.getElementById('dexterity').value);
-            const dexBonus = racialBonuses['dexterity'] || 0;
-            const totalDex = dexValue + dexBonus;
-            const dexMod = Math.floor((totalDex - 10) / 2);
-            
-            // Update initiative
-            const initiativeText = dexMod >= 0 ? `+${dexMod}` : `${dexMod}`;
-            document.getElementById('initiative').textContent = initiativeText;
-            
-            // Update AC (base 10 + dex modifier)
-            document.getElementById('armorClass').textContent = 10 + dexMod;
-        }
+function updateCombatStats() {
+    const dexValue = parseInt(document.getElementById('dexterity').value);
+    const dexBonus = racialBonuses['dexterity'] || 0;
+    const totalDex = dexValue + dexBonus;
+    const dexMod = Math.floor((totalDex - 10) / 2);
+    
+    // Update initiative
+    const initiativeText = dexMod >= 0 ? `+${dexMod}` : `${dexMod}`;
+    document.getElementById('initiative').textContent = initiativeText;
+    
+    // Update AC usando o novo sistema
+    updateArmorClass();
+}
 
         // Update hit points based on class and constitution
         function updateHitPoints() {
@@ -2164,6 +2791,8 @@ function getCharacterData() {
             inspiration: document.getElementById('inspiration').checked
         },
         equipment: document.getElementById('equipment').value,
+        armor: currentArmor,
+        shield: currentShield,
         weapons: weapons,
         racialFeatures: document.getElementById('racialFeatures').value,
         classFeatures: document.getElementById('classFeatures').value,
@@ -2349,6 +2978,16 @@ function loadCharacterData(index) {
     
 // Load weapons
     weapons = char.weapons || [];
+        // Load armor and shield
+    currentArmor = char.armor || null;
+    currentShield = char.shield || null;
+    
+    if (currentArmor) {
+        document.getElementById('equippedArmor').value = currentArmor;
+    }
+    if (currentShield) {
+        document.getElementById('equippedShield').value = currentShield;
+    }
     renderWeapons();
 
     updateAllModifiers();
@@ -2409,6 +3048,8 @@ function loadCharacterData(index) {
 
                 // Clear weapons
                 weapons = [];
+                currentArmor = null;
+                currentShield = null;
                 renderWeapons();
 
 
@@ -2720,71 +3361,130 @@ function loadCharacterFromData(char) {
         }
 
         // Calculate and update spell slots
-        function updateSpellSlots() {
-            const selectedClass = document.getElementById('characterClass').value;
-            const level = parseInt(document.getElementById('level').value || 1);
-            
-            if (!selectedClass || !gameData.classes[selectedClass] || !gameData.classes[selectedClass].spellcaster) {
-                return;
-            }
+function updateSpellSlots() {
+    const selectedClass = document.getElementById('characterClass').value;
+    const level = parseInt(document.getElementById('level').value || 1);
+    
+    if (!selectedClass || !gameData.classes[selectedClass] || !gameData.classes[selectedClass].spellcaster) {
+        return;
+    }
 
-            const spellsSection = document.getElementById('spellsSection');
-            let existingSlots = spellsSection.querySelector('.spell-slots');
-            if (existingSlots) {
-                existingSlots.remove();
-            }
+    // Tabela oficial de slots de magia do D&D 5e para conjuradores completos
+    const spellSlotTable = {
+        1: [0, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+        2: [0, 3, 0, 0, 0, 0, 0, 0, 0, 0],
+        3: [0, 4, 2, 0, 0, 0, 0, 0, 0, 0],
+        4: [0, 4, 3, 0, 0, 0, 0, 0, 0, 0],
+        5: [0, 4, 3, 2, 0, 0, 0, 0, 0, 0],
+        6: [0, 4, 3, 3, 0, 0, 0, 0, 0, 0],
+        7: [0, 4, 3, 3, 1, 0, 0, 0, 0, 0],
+        8: [0, 4, 3, 3, 2, 0, 0, 0, 0, 0],
+        9: [0, 4, 3, 3, 3, 1, 0, 0, 0, 0],
+        10: [0, 4, 3, 3, 3, 2, 0, 0, 0, 0],
+        11: [0, 4, 3, 3, 3, 2, 1, 0, 0, 0],
+        12: [0, 4, 3, 3, 3, 2, 1, 0, 0, 0],
+        13: [0, 4, 3, 3, 3, 2, 1, 1, 0, 0],
+        14: [0, 4, 3, 3, 3, 2, 1, 1, 0, 0],
+        15: [0, 4, 3, 3, 3, 2, 1, 1, 1, 0],
+        16: [0, 4, 3, 3, 3, 2, 1, 1, 1, 0],
+        17: [0, 4, 3, 3, 3, 2, 1, 1, 1, 1],
+        18: [0, 4, 3, 3, 3, 3, 1, 1, 1, 1],
+        19: [0, 4, 3, 3, 3, 3, 2, 1, 1, 1],
+        20: [0, 4, 3, 3, 3, 3, 2, 2, 1, 1]
+    };
 
-            // Simplified spell slot calculation for full casters
-            const spellSlots = {};
-            
-            if (level >= 1) spellSlots['1st'] = level >= 3 ? 4 : level >= 2 ? 3 : 2;
-            if (level >= 3) spellSlots['2nd'] = level >= 4 ? 3 : 2;
-            if (level >= 5) spellSlots['3rd'] = level >= 6 ? 3 : 2;
-            if (level >= 7) spellSlots['4th'] = level >= 8 ? 3 : 1;
-            if (level >= 9) spellSlots['5th'] = level >= 10 ? 2 : 1;
-            if (level >= 11) spellSlots['6th'] = 1;
-            if (level >= 13) spellSlots['7th'] = 1;
-            if (level >= 15) spellSlots['8th'] = 1;
-            if (level >= 17) spellSlots['9th'] = 1;
+    // Ajustes para meio-conjuradores (Paladino, Patrulheiro)
+    const halfCasterTable = {
+        1: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        2: [0, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+        3: [0, 3, 0, 0, 0, 0, 0, 0, 0, 0],
+        4: [0, 3, 0, 0, 0, 0, 0, 0, 0, 0],
+        5: [0, 4, 2, 0, 0, 0, 0, 0, 0, 0],
+        6: [0, 4, 2, 0, 0, 0, 0, 0, 0, 0],
+        7: [0, 4, 3, 0, 0, 0, 0, 0, 0, 0],
+        8: [0, 4, 3, 0, 0, 0, 0, 0, 0, 0],
+        9: [0, 4, 3, 2, 0, 0, 0, 0, 0, 0],
+        10: [0, 4, 3, 2, 0, 0, 0, 0, 0, 0],
+        11: [0, 4, 3, 3, 0, 0, 0, 0, 0, 0],
+        12: [0, 4, 3, 3, 0, 0, 0, 0, 0, 0],
+        13: [0, 4, 3, 3, 1, 0, 0, 0, 0, 0],
+        14: [0, 4, 3, 3, 1, 0, 0, 0, 0, 0],
+        15: [0, 4, 3, 3, 2, 0, 0, 0, 0, 0],
+        16: [0, 4, 3, 3, 2, 0, 0, 0, 0, 0],
+        17: [0, 4, 3, 3, 3, 1, 0, 0, 0, 0],
+        18: [0, 4, 3, 3, 3, 1, 0, 0, 0, 0],
+        19: [0, 4, 3, 3, 3, 2, 0, 0, 0, 0],
+        20: [0, 4, 3, 3, 3, 2, 0, 0, 0, 0]
+    };
 
-            if (Object.keys(spellSlots).length > 0) {
-                const slotsDiv = document.createElement('div');
-                slotsDiv.className = 'spell-slots mt-3';
-                slotsDiv.innerHTML = '<h6>Espaços de Magia:</h6>';
-                
-                const slotsContainer = document.createElement('div');
-                slotsContainer.className = 'row';
-                
-                for (const [level, slots] of Object.entries(spellSlots)) {
-                    const slotDiv = document.createElement('div');
-                    slotDiv.className = 'col-auto mb-2';
-                    slotDiv.innerHTML = `
-                        <small>${level} nível:</small><br>
-                        <input type="number" class="form-control form-control-sm" 
-                               style="width: 60px;" min="0" max="${slots}" value="${slots}"
-                               title="Espaços restantes de ${level} nível">
-                    `;
-                    slotsContainer.appendChild(slotDiv);
-                }
-                
-                slotsDiv.appendChild(slotsContainer);
-                spellsSection.querySelector('.card-body').appendChild(slotsDiv);
-            }
+    // Determinar se é meio-conjurador
+    const isHalfCaster = selectedClass === 'Paladino' || selectedClass === 'Patrulheiro';
+    const slotsArray = isHalfCaster ? halfCasterTable[level] : spellSlotTable[level];
+    
+    if (!slotsArray) return;
 
+    const spellsSection = document.getElementById('spellsSection');
+    let existingSlots = spellsSection.querySelector('.spell-slots');
+    if (existingSlots) {
+        existingSlots.remove();
+    }
 
-createSpellTabs();
+    // Criar display de slots apenas para níveis que têm slots
+    const spellSlots = {};
+    const slotNames = ['', '1º', '2º', '3º', '4º', '5º', '6º', '7º', '8º', '9º'];
+    
+    for (let i = 1; i < slotsArray.length; i++) {
+        if (slotsArray[i] > 0) {
+            spellSlots[slotNames[i]] = slotsArray[i];
+        }
+    }
 
-// Atualizar os valores dos slots nas abas
-for (const [level, slots] of Object.entries(spellSlots)) {
-    const levelNum = level.replace('st', '').replace('nd', '').replace('rd', '').replace('th', '');
-    const slotInput = document.getElementById(`level${levelNum}Slots`);
-    if (slotInput) {
-        slotInput.value = slots;
-        updateSlotUsage(`level${levelNum}`);
+    if (Object.keys(spellSlots).length > 0) {
+        const slotsDiv = document.createElement('div');
+        slotsDiv.className = 'spell-slots mt-3';
+        slotsDiv.innerHTML = '<h6>Espaços de Magia:</h6>';
+        
+        const slotsContainer = document.createElement('div');
+        slotsContainer.className = 'row';
+        
+        for (const [levelName, slots] of Object.entries(spellSlots)) {
+            const levelNum = levelName.replace('º', '');
+            const slotDiv = document.createElement('div');
+            slotDiv.className = 'col-auto mb-2';
+            slotDiv.innerHTML = `
+                <small>${levelName} nível:</small><br>
+                <div class="input-group" style="width: 80px;">
+                    <input type="number" class="form-control form-control-sm" 
+                           style="font-size: 0.8em;" min="0" max="${slots}" value="${slots}"
+                           id="level${levelNum}Slots" readonly
+                           title="Espaços disponíveis de ${levelName} nível">
+                    <span class="input-group-text" style="font-size: 0.7em; padding: 0.25rem;">/${slots}</span>
+                </div>
+            `;
+            slotsContainer.appendChild(slotDiv);
+        }
+        
+        slotsDiv.appendChild(slotsContainer);
+        spellsSection.querySelector('.card-body').appendChild(slotsDiv);
+    }
+
+    createSpellTabs();
+
+    // Atualizar os valores dos slots nas abas
+    for (const [levelName, slots] of Object.entries(spellSlots)) {
+        const levelNum = levelName.replace('º', '');
+        const slotInput = document.getElementById(`level${levelNum}Slots`);
+        const usedInput = document.getElementById(`level${levelNum}Used`);
+        if (slotInput) {
+            slotInput.max = slots;
+            slotInput.value = slots;
+        }
+        if (usedInput) {
+            usedInput.max = slots;
+            updateSlotUsage(`level${levelNum}`);
+        }
     }
 }
-
-        }
 
 
         // Sistema de dano e cura
@@ -2948,6 +3648,184 @@ function migrateOldCharacters() {
         localStorage.setItem('dnd_characters', JSON.stringify(characters));
     }
 }
+
+
+
+
+
+function createEquipmentSystem() {
+    // Encontrar o card de equipamentos e adicionar controles
+    const equipmentCard = document.querySelector('.card .card-header h5:contains("Equipamentos")');
+    if (!equipmentCard) return;
+    
+    const equipmentContainer = equipmentCard.closest('.card');
+    
+    // Adicionar seletor de armadura
+    const armorSelector = document.createElement('div');
+    armorSelector.className = 'row mt-3';
+    armorSelector.innerHTML = `
+        <div class="col-md-6">
+            <label class="form-label">Armadura Equipada</label>
+            <select class="form-select" id="equippedArmor" onchange="equipArmor(this.value)">
+                <option value="">Nenhuma Armadura</option>
+                <optgroup label="Leves">
+                    ${Object.keys(armorData).filter(a => armorData[a].type === 'leve').map(armor => 
+                        `<option value="${armor}">${armor} (CA ${armorData[armor].ac})</option>`
+                    ).join('')}
+                </optgroup>
+                <optgroup label="Médias">
+                    ${Object.keys(armorData).filter(a => armorData[a].type === 'media').map(armor => 
+                        `<option value="${armor}">${armor} (CA ${armorData[armor].ac})</option>`
+                    ).join('')}
+                </optgroup>
+                <optgroup label="Pesadas">
+                    ${Object.keys(armorData).filter(a => armorData[a].type === 'pesada').map(armor => 
+                        `<option value="${armor}">${armor} (CA ${armorData[armor].ac})</option>`
+                    ).join('')}
+                </optgroup>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Escudo Equipado</label>
+            <select class="form-select" id="equippedShield" onchange="equipShield(this.value)">
+                <option value="">Nenhum Escudo</option>
+                ${Object.keys(shieldData).map(shield => 
+                    `<option value="${shield}">${shield} (+${shieldData[shield].acBonus} CA)</option>`
+                ).join('')}
+            </select>
+        </div>
+    `;
+    
+    // Inserir antes do textarea de equipamentos
+    const textarea = equipmentContainer.querySelector('textarea');
+    textarea.parentNode.insertBefore(armorSelector, textarea);
+}
+
+
+
+// Função para equipar armadura
+function equipArmor(armorName) {
+    if (armorName && armorData[armorName]) {
+        const armor = armorData[armorName];
+        const strValue = parseInt(document.getElementById('strength').value);
+        const strBonus = racialBonuses['strength'] || 0;
+        const totalStr = strValue + strBonus;
+        
+        if (totalStr < armor.minStr) {
+            alert(`Você precisa de pelo menos ${armor.minStr} de Força para usar esta armadura!`);
+            document.getElementById('equippedArmor').value = currentArmor || '';
+            return;
+        }
+        
+        currentArmor = armorName;
+    } else {
+        currentArmor = null;
+    }
+    
+    updateArmorClass();
+    updateStealthPenalty();
+}
+
+
+
+// Função para equipar escudo
+function equipShield(shieldName) {
+    if (shieldName && shieldData[shieldName]) {
+        currentShield = shieldName;
+    } else {
+        currentShield = null;
+    }
+    
+    updateArmorClass();
+}
+
+
+
+
+
+
+// Função para atualizar CA baseada na armadura
+function updateArmorClass() {
+    let baseAC = 10;
+    let maxDexBonus = null;
+    
+    const dexValue = parseInt(document.getElementById('dexterity').value);
+    const dexBonus = racialBonuses['dexterity'] || 0;
+    const totalDex = dexValue + dexBonus;
+    const dexMod = Math.floor((totalDex - 10) / 2);
+    
+    // Calcular CA da armadura
+    if (currentArmor && armorData[currentArmor]) {
+        const armor = armorData[currentArmor];
+        baseAC = armor.ac;
+        maxDexBonus = armor.maxDex;
+    }
+    
+    // Aplicar modificador de destreza
+    let dexToAdd = dexMod;
+    if (maxDexBonus !== null) {
+        dexToAdd = Math.min(dexMod, maxDexBonus);
+    }
+    
+    // Para armaduras pesadas, não adicionar Dex
+    if (currentArmor && armorData[currentArmor].type === 'pesada') {
+        dexToAdd = 0;
+    }
+    
+    let finalAC = baseAC + dexToAdd;
+    
+    // Adicionar bônus do escudo
+    if (currentShield && shieldData[currentShield]) {
+        finalAC += shieldData[currentShield].acBonus;
+    }
+    
+    document.getElementById('armorClass').textContent = finalAC;
+}
+
+
+
+
+
+
+
+// Função para atualizar penalidade de furtividade
+function updateStealthPenalty() {
+    const stealthMod = document.getElementById('Furtividade_mod');
+    if (!stealthMod) return;
+    
+    let hasPenalty = false;
+    let penaltyText = '';
+    
+    if (currentArmor && armorData[currentArmor] && armorData[currentArmor].stealth === 'desvantagem') {
+        hasPenalty = true;
+        penaltyText = ' (Desvantagem)';
+    }
+    
+    // Atualizar display de furtividade
+    const originalText = stealthMod.textContent.replace(' (Desvantagem)', '');
+    stealthMod.textContent = originalText + penaltyText;
+    
+    if (hasPenalty) {
+        stealthMod.classList.add('text-danger');
+        stealthMod.title = 'Desvantagem em testes de Furtividade devido à armadura';
+    } else {
+        stealthMod.classList.remove('text-danger');
+        stealthMod.title = '';
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         // Initialize when page loads
